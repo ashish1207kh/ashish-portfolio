@@ -159,7 +159,12 @@ export const Scene06Contact: React.FC = () => {
         <SocialHoverCards />
 
         <footer className="pt-8 border-t border-white/[0.06] flex flex-wrap items-center justify-between gap-4 font-mono text-xs text-text-muted">
-          <span>© 2026 Ashish N — Designed &amp; built by me.</span>
+          <div className="inline-flex items-center gap-2.5">
+            <span className="w-7 h-7 rounded-lg bg-[#05070D] border border-cyan/40 flex items-center justify-center font-display font-extrabold text-[11px] text-text-main">
+              AN<span className="text-cyan">.</span>
+            </span>
+            <span>© 2026 Ashish N — Designed &amp; built by me.</span>
+          </div>
           <a href="#identity" onClick={scrollTop} className="text-cyan hover:underline">
             Back to top ↑
           </a>
