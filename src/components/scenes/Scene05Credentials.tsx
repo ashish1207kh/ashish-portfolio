@@ -11,7 +11,7 @@ gsap.registerPlugin(ScrollTrigger);
 
 export const Scene05Credentials: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
-  const [selectedCert, setSelectedCert] = useState<string | null>(null);
+  const [selectedCert, setSelectedCert] = useState<{ title: string; image: string } | null>(null);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -61,7 +61,7 @@ export const Scene05Credentials: React.FC = () => {
             {CONTENT.certifications.map((c) => (
               <li
                 key={c.title}
-                onClick={() => setSelectedCert(c.title)}
+                onClick={() => setSelectedCert({ title: c.title, image: c.image })}
                 className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08] last:border-0 cursor-pointer hover:text-cyan transition-colors"
               >
                 <span className="text-sm text-text-main">{c.title}</span>
@@ -96,7 +96,7 @@ export const Scene05Credentials: React.FC = () => {
             onClick={(e) => e.stopPropagation()}
           >
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <span className="font-mono text-xs text-cyan">{selectedCert}</span>
+              <span className="font-mono text-xs text-cyan">{selectedCert.title}</span>
               <button
                 type="button"
                 onClick={() => setSelectedCert(null)}
@@ -106,27 +106,27 @@ export const Scene05Credentials: React.FC = () => {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div
-              className="w-full rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#0B1020] to-[#05070D] border border-cyan/30 p-8 sm:p-12 text-center space-y-6 shadow-[0_24px_60px_rgba(0,229,255,0.12)]"
-              style={{ transform: 'perspective(1000px) rotateX(2deg)' }}
-            >
-              <div className="mx-auto w-12 h-12 rounded-full bg-cyan/10 border border-cyan/40 flex items-center justify-center text-cyan">
-                <Award className="w-6 h-6" />
+            {selectedCert.image ? (
+              <div className="rounded-2xl overflow-hidden border border-cyan/30 bg-black/40 flex items-center justify-center p-2">
+                <img
+                  src={selectedCert.image}
+                  alt={selectedCert.title}
+                  className="max-h-[480px] w-auto object-contain rounded-xl"
+                />
               </div>
-              <div className="font-mono text-xs uppercase tracking-[0.3em] text-cyan">
-                CERTIFICATE OF VERIFICATION
+            ) : (
+              <div className="w-full rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#0B1020] to-[#05070D] border border-cyan/30 p-8 sm:p-12 text-center space-y-6">
+                <div className="mx-auto w-12 h-12 rounded-full bg-cyan/10 border border-cyan/40 flex items-center justify-center text-cyan">
+                  <Award className="w-6 h-6" />
+                </div>
+                <div className="font-mono text-xs uppercase tracking-[0.3em] text-cyan">
+                  IN PROGRESS — SCHEDULED JAN 2027
+                </div>
+                <h3 className="font-display font-bold text-2xl sm:text-3xl text-text-main">
+                  {selectedCert.title}
+                </h3>
               </div>
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-text-main">
-                {selectedCert}
-              </h3>
-              <p className="font-sans text-sm text-text-muted max-w-md mx-auto">
-                Issued to <span className="text-text-main font-semibold">Ashish N</span> · Verified credential record in Cyber-Ops Dossier.
-              </p>
-              <div className="pt-4 border-t border-white/10 flex justify-between font-mono text-[11px] text-text-muted">
-                <span>RECIPIENT: ASHISH N</span>
-                <span className="text-cyan">STATUS: VERIFIED</span>
-              </div>
-            </div>
+            )}
           </div>
         </div>
       )}
