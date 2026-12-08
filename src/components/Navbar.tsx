@@ -1,56 +1,47 @@
 'use client';
 
 import React, { useState } from 'react';
+import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown } from 'lucide-react';
 import { CONTENT } from '@/data/content';
 
 const LINKS = [
-  { label: 'IDENTITY', href: '#identity' },
-  { label: 'ARSENAL', href: '#arsenal' },
-  { label: 'MISSIONS', href: '#missions' },
-  { label: 'PROJECTS', href: '#projects' },
-  { label: 'CREDENTIALS', href: '#credentials' },
-  { label: 'CONTACT', href: '#contact' },
+  { label: 'IDENTITY', href: '/' },
+  { label: 'ARSENAL', href: '/arsenal' },
+  { label: 'EXPERIENCE', href: '/missions' },
+  { label: 'PROJECTS', href: '/projects' },
+  { label: 'CREDENTIALS', href: '/credentials' },
+  { label: 'GALLERY', href: '/gallery' },
+  { label: 'CONTACT', href: '/contact' },
 ];
 
 export const Navbar: React.FC = () => {
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState('#identity');
   const [subOpen, setSubOpen] = useState(false);
-
-  const scrollTo = (e: React.MouseEvent<HTMLAnchorElement>, href: string) => {
-    e.preventDefault();
-    setOpen(false);
-    setSubOpen(false);
-    setActive(href);
-    const lenis = (window as unknown as { __lenis?: { scrollTo: (t: string) => void } }).__lenis;
-    if (lenis) lenis.scrollTo(href);
-    else document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' });
-  };
+  const pathname = usePathname();
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 h-[72px] bg-bg/70 backdrop-blur-md border-b border-white/[0.06]">
+    <header className="fixed top-0 left-0 right-0 z-40 h-[72px] bg-bg/75 backdrop-blur-md border-b border-white/[0.06]">
       <nav
         aria-label="Primary Navigation"
         className="max-w-7xl mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-4"
       >
-        <a
-          href="#identity"
-          onClick={(e) => scrollTo(e, '#identity')}
+        <Link
+          href="/"
           className="font-display font-bold text-lg tracking-tight text-text-main whitespace-nowrap shrink-0"
         >
           ASHISH N<span className="text-cyan">.</span>
-        </a>
+        </Link>
 
-        {/* Segmented Pill Navigation */}
-        <div className="hidden md:flex items-center gap-1 p-1 rounded-full bg-surface/80 border border-white/[0.08] backdrop-blur-md">
+        {/* Desktop Pill Navigation */}
+        <div className="hidden lg:flex items-center gap-1 p-1 rounded-full bg-surface/80 border border-white/[0.08] backdrop-blur-md">
           {LINKS.map((l) => {
-            const isAct = active === l.href;
+            const isAct = pathname === l.href || (l.href !== '/' && pathname?.startsWith(l.href));
             return (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
-                onClick={(e) => scrollTo(e, l.href)}
                 className={`px-3 py-1.5 rounded-full font-mono text-[11px] tracking-wider transition-all duration-200 ${
                   isAct
                     ? 'bg-cyan text-bg font-semibold shadow-[0_0_14px_rgba(0,229,255,0.35)]'
@@ -58,11 +49,10 @@ export const Navbar: React.FC = () => {
                 }`}
               >
                 {l.label}
-              </a>
+              </Link>
             );
           })}
 
-          {/* Nested Submenu Dropdown */}
           <div className="relative">
             <button
               type="button"
@@ -109,7 +99,7 @@ export const Navbar: React.FC = () => {
           type="button"
           onClick={() => setOpen((p) => !p)}
           aria-label={open ? 'Close menu' : 'Open menu'}
-          className="md:hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/90 border border-white/15 text-xs font-mono text-text-main"
+          className="lg:hidden inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-surface/90 border border-white/15 text-xs font-mono text-text-main"
         >
           {open ? <X className="w-4 h-4 text-cyan" /> : <Menu className="w-4 h-4 text-cyan" />}
           <span>{open ? 'Close' : 'Menu'}</span>
@@ -118,7 +108,7 @@ export const Navbar: React.FC = () => {
 
       {/* Mobile Floating Capsule Menu */}
       {open && (
-        <div className="md:hidden fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100vw-24px)] max-w-[380px] rounded-3xl bg-surface/95 backdrop-blur-xl border border-white/15 p-5 shadow-2xl z-50 space-y-5">
+        <div className="lg:hidden fixed top-4 left-1/2 -translate-x-1/2 w-[calc(100vw-24px)] max-w-[380px] rounded-3xl bg-surface/95 backdrop-blur-xl border border-white/15 p-5 shadow-2xl z-50 space-y-5">
           <div className="flex items-center justify-between border-b border-white/10 pb-3">
             <span className="font-display font-bold text-base text-text-main">
               ASHISH N<span className="text-cyan">.</span>
@@ -134,18 +124,15 @@ export const Navbar: React.FC = () => {
           </div>
 
           <div className="space-y-1">
-            <span className="block font-mono text-[10px] uppercase tracking-widest text-text-muted mb-1">
-              Menu
-            </span>
             {LINKS.map((l) => (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
-                onClick={(e) => scrollTo(e, l.href)}
+                onClick={() => setOpen(false)}
                 className="block font-display text-2xl font-bold text-text-main hover:text-cyan transition-colors py-0.5"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
           </div>
 

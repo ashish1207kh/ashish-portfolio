@@ -132,6 +132,24 @@ export const CONTENT = {
         'Built an online shopping website with real-time data integration and responsive UI',
       ],
     },
+    {
+      role: 'Overall Coordinator',
+      company: 'XploitX-2026 — National Technical Symposium',
+      dates: '2026',
+      bullets: [
+        'Led end-to-end planning, team delegation, logistics, and multi-track technical event execution for XploitX-2026',
+        'Architected and deployed the official symposium web application and spearheaded digital outreach campaigns',
+      ],
+    },
+    {
+      role: 'Overall Cultural Coordinator',
+      company: 'Pravrithi 2K25 & 2K26 — Flagship Annual Festival',
+      dates: '2025 & 2026',
+      bullets: [
+        "Orchestrated the institution's flagship annual festival for two consecutive editions, steering volunteer teams and main-stage operations",
+        'Recognized by college executive management for crisis management under high-density crowd conditions',
+      ],
+    },
   ],
   projects: [
     {
@@ -194,6 +212,114 @@ export const CONTENT = {
       github: '#', // TODO: Add GitHub URL
       live: '#', // TODO: Add Live URL
     },
+    {
+      number: '06',
+      title: 'Myoelectric Prosthesis Hand',
+      pitch: 'Cost-efficient 3D-printed myoelectric prosthetic hand (Smart India Hackathon).',
+      bullets: [
+        'Real-time EMG muscular impulse signal processing with microsecond actuation',
+        'Embedded C++ hardware-software integration and prototype validation',
+      ],
+      tags: ['Embedded Systems', 'IoT', 'C++', 'Prosthetics'],
+      github: 'https://github.com/ashish1207kh/Myoelectric-Prosthesis-Hand',
+      live: '#',
+    },
+    {
+      number: '07',
+      title: 'Smart Vision Quality Control',
+      pitch: 'Automated conveyor product defect detection (Flipkart GRID 6.0).',
+      bullets: [
+        'High-speed YOLOv8 edge vision models for defect & barcode authentication',
+        'Led team, sprint planning, and technical architecture delivery',
+      ],
+      tags: ['Computer Vision', 'YOLOv8', 'Python', 'OpenCV'],
+      github: 'https://github.com/ashish1207kh/Smart-Vision-Quality-Control',
+      live: '#',
+    },
+    {
+      number: '08',
+      title: 'Blockchain Land Registry System',
+      pitch: 'Tamper-proof distributed property ledger (CODEATHON).',
+      bullets: [
+        'ERC-721 smart contracts for immutable ownership transfer and verification',
+        'React Web3 interface for transparent title auditing',
+      ],
+      tags: ['Solidity', 'Smart Contracts', 'Web3', 'React'],
+      github: 'https://github.com/ashish1207kh/Blockchain-Land-Registry-System',
+      live: '#',
+    },
+    {
+      number: '09',
+      title: 'NIDAR — Precision Agriculture Drone',
+      pitch: 'Autonomous UAV platform for precision agriculture surveying.',
+      bullets: [
+        'Multispectral crop health sensors, proximity, and altitude telemetry',
+        'Flight-controller hardware integration for autonomous field mapping',
+      ],
+      tags: ['Autonomous Drones', 'Pixhawk', 'Sensors', 'Robotics'],
+      github: 'https://github.com/ashish1207kh/NIDAR-Agriculture-Drone',
+      live: '#',
+    },
+    {
+      number: '10',
+      title: 'Smart Traffic Management System (STMS)',
+      pitch: 'AI-driven dynamic signal orchestration using edge computer vision (SIH 2025).',
+      bullets: [
+        'Multi-camera vehicle density estimation with OpenVINO & YOLOv8',
+        'Dynamic traffic signal timing to clear urban bottlenecks',
+      ],
+      tags: ['Computer Vision', 'Machine Learning', 'OpenVINO', 'YOLOv8'],
+      github: 'https://github.com/ashish1207kh/Smart-Traffic-Management-System',
+      live: '#',
+    },
+    {
+      number: '11',
+      title: 'Email-Risk-Analyser',
+      pitch: 'Defensive forensic utility parsing RFC-5322 email headers for phishing.',
+      bullets: [
+        'Inspects SPF/DKIM/DMARC alignment and spoofed MTA routes',
+        'Assigns automated phishing risk scores per analysed email',
+      ],
+      tags: ['Python', 'Phishing Detection', 'SPF / DKIM', 'Regex'],
+      github: 'https://github.com/ashish1207kh/email-risk-analyser',
+      live: '#',
+    },
+    {
+      number: '12',
+      title: "Ashish's Password Checker",
+      pitch: 'High-speed credential entropy evaluation and breach dictionary utility.',
+      bullets: [
+        'Calculates mathematical Shannon entropy and detects pattern repetitions',
+        'Flags weak credentials against known breach dictionaries',
+      ],
+      tags: ['Cryptography', 'Entropy Calculation', 'Python'],
+      github: 'https://github.com/ashish1207kh/Ashish-s-Password-Checker',
+      live: '#',
+    },
+    {
+      number: '13',
+      title: 'Network Scanning Toolkit',
+      pitch: 'Automated Python-based Nmap reconnaissance and port-scanning utilities.',
+      bullets: [
+        'Host discovery, open-port detection, and service banner enumeration',
+        'Streamlines network reconnaissance workflows',
+      ],
+      tags: ['Nmap', 'Port Scanning', 'Network Recon', 'Python'],
+      github: 'https://github.com/ashish1207kh/port-scan',
+      live: '#',
+    },
+    {
+      number: '14',
+      title: 'File Protection Utility',
+      pitch: 'Cryptographic file encryption utility using AES-256 and PBKDF2.',
+      bullets: [
+        'AES-256 in CBC/GCM modes with salted PBKDF2 key derivation',
+        'Access-control mechanisms restricting protected file decryption',
+      ],
+      tags: ['Cryptography', 'AES-256', 'PBKDF2', 'Endpoint Security'],
+      github: 'https://github.com/ashish1207kh/File-Protection-Utility',
+      live: '#',
+    },
   ],
   certifications: [
     { title: 'NPTEL — The Joy of Computing Using Python', status: 'earned' as const },
@@ -201,6 +327,15 @@ export const CONTENT = {
     { title: 'CCNA — Course Completion', status: 'earned' as const },
     { title: 'LinkedIn Branding Workshop', status: 'earned' as const },
     { title: 'CompTIA Security+ — Exam scheduled January 2027', status: 'in-progress' as const },
+    { title: 'Cognizant Technoverse Hackathon 2026', status: 'earned' as const },
+    { title: 'IIT Madras PALS MInT-ATHON 2025', status: 'earned' as const },
+    { title: 'UmagineTN 2026 — ELCOT / Govt of Tamil Nadu', status: 'earned' as const },
+    { title: 'Cyber Security & Ethical Hacking Bootcamp — LetsUpgrade / NSDC', status: 'earned' as const },
+    { title: 'LetsUpgrade C++ Programming Bootcamp', status: 'earned' as const },
+    { title: 'CodeBind AI Workshop', status: 'earned' as const },
+    { title: 'ZICA Game Development Workshop', status: 'earned' as const },
+    { title: 'Python Classes & Objects Session — Mercy Technologies', status: 'earned' as const },
+    { title: 'Smart India Hackathon — Finalist', status: 'earned' as const },
   ],
   leadership: [
     'Overall Coordinator — XploitX (3 editions: national cybersecurity symposium + 24-hour CTF)',

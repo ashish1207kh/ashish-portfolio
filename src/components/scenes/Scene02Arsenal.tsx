@@ -177,12 +177,12 @@ export const Scene02Arsenal: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: 5x5 3D Tactile Macro-Pad */}
+          {/* Right: Dark Matte 3D Tactile Macro-Pad */}
           <div className="lg:col-span-7 flex justify-center py-4">
             <div
-              className="p-4 sm:p-6 rounded-3xl bg-[#E2E8F0] border-4 border-white shadow-[0_30px_70px_rgba(0,0,0,0.85)]"
+              className="p-4 sm:p-6 rounded-3xl bg-[#1A1817] border-4 border-[#2C2826] shadow-[0_35px_80px_rgba(0,0,0,0.95)]"
               style={{
-                transform: 'perspective(1100px) rotateX(24deg) rotateY(-12deg) rotateZ(4deg)',
+                transform: 'perspective(1100px) rotateX(28deg) rotateY(-18deg) rotateZ(8deg)',
                 transformStyle: 'preserve-3d',
               }}
             >

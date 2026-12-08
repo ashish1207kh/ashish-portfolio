@@ -3,11 +3,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { ThreeDPaper } from '@designcodeio/threeui/lib-dist/shaders/3d-paper/ThreeDPaper';
-import '@designcodeio/threeui/style.css';
 import { CONTENT } from '@/data/content';
 import { GridBeam } from '@/components/GridBeam';
-import { X } from 'lucide-react';
+import { X, Award } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -108,8 +106,26 @@ export const Scene05Credentials: React.FC = () => {
                 <X className="w-4 h-4" />
               </button>
             </div>
-            <div className="shader-frame w-full h-[460px] sm:h-[540px] rounded-2xl overflow-hidden">
-              <ThreeDPaper variant="certificate" />
+            <div
+              className="w-full rounded-2xl bg-gradient-to-br from-[#0F172A] via-[#0B1020] to-[#05070D] border border-cyan/30 p-8 sm:p-12 text-center space-y-6 shadow-[0_24px_60px_rgba(0,229,255,0.12)]"
+              style={{ transform: 'perspective(1000px) rotateX(2deg)' }}
+            >
+              <div className="mx-auto w-12 h-12 rounded-full bg-cyan/10 border border-cyan/40 flex items-center justify-center text-cyan">
+                <Award className="w-6 h-6" />
+              </div>
+              <div className="font-mono text-xs uppercase tracking-[0.3em] text-cyan">
+                CERTIFICATE OF VERIFICATION
+              </div>
+              <h3 className="font-display font-bold text-2xl sm:text-3xl text-text-main">
+                {selectedCert}
+              </h3>
+              <p className="font-sans text-sm text-text-muted max-w-md mx-auto">
+                Issued to <span className="text-text-main font-semibold">Ashish N</span> · Verified credential record in Cyber-Ops Dossier.
+              </p>
+              <div className="pt-4 border-t border-white/10 flex justify-between font-mono text-[11px] text-text-muted">
+                <span>RECIPIENT: ASHISH N</span>
+                <span className="text-cyan">STATUS: VERIFIED</span>
+              </div>
             </div>
           </div>
         </div>
