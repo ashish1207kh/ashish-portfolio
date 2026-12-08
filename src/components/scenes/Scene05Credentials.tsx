@@ -1,14 +1,19 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { ThreeDPaper } from '@designcodeio/threeui/lib-dist/shaders/3d-paper/ThreeDPaper';
+import '@designcodeio/threeui/style.css';
 import { CONTENT } from '@/data/content';
+import { GridBeam } from '@/components/GridBeam';
+import { X } from 'lucide-react';
 
 gsap.registerPlugin(ScrollTrigger);
 
 export const Scene05Credentials: React.FC = () => {
   const ref = useRef<HTMLElement>(null);
+  const [selectedCert, setSelectedCert] = useState<string | null>(null);
 
   useEffect(() => {
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -33,9 +38,11 @@ export const Scene05Credentials: React.FC = () => {
     <section
       id="credentials"
       ref={ref}
-      className="py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06] space-y-10"
+      className="relative py-24 px-5 sm:px-8 max-w-7xl mx-auto border-t border-white/[0.06] space-y-10 overflow-hidden"
     >
-      <div className="space-y-2">
+      <GridBeam color="#7C3AED" />
+
+      <div className="scroll-reveal space-y-2 relative z-10">
         <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan">
           05 {'//'} CREDENTIALS
         </p>
@@ -47,16 +54,17 @@ export const Scene05Credentials: React.FC = () => {
         </h2>
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+      <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="cyber-card rounded-2xl p-6 sm:p-8 space-y-4">
           <h3 className="font-mono text-xs uppercase tracking-widest text-cyan">
-            Certifications
+            Certifications (Click to Inspect 3D Certificate)
           </h3>
           <ul className="space-y-3">
             {CONTENT.certifications.map((c) => (
               <li
                 key={c.title}
-                className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08] last:border-0"
+                onClick={() => setSelectedCert(c.title)}
+                className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08] last:border-0 cursor-pointer hover:text-cyan transition-colors"
               >
                 <span className="text-sm text-text-main">{c.title}</span>
                 {c.status === 'in-progress' && (
@@ -78,6 +86,34 @@ export const Scene05Credentials: React.FC = () => {
           ))}
         </div>
       </div>
+
+      {/* 3D Paper Certificate Modal */}
+      {selectedCert && (
+        <div
+          className="fixed inset-0 z-50 bg-black/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-8"
+          onClick={() => setSelectedCert(null)}
+        >
+          <div
+            className="relative w-full max-w-4xl rounded-3xl bg-surface border border-white/15 p-5 sm:p-6 space-y-4 shadow-2xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b border-white/10 pb-3">
+              <span className="font-mono text-xs text-cyan">{selectedCert}</span>
+              <button
+                type="button"
+                onClick={() => setSelectedCert(null)}
+                aria-label="Close certificate"
+                className="p-1.5 rounded-lg bg-white/10 text-text-main hover:text-cyan cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div className="shader-frame w-full h-[460px] sm:h-[540px] rounded-2xl overflow-hidden">
+              <ThreeDPaper variant="certificate" />
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

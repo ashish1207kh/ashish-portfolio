@@ -1,28 +1,21 @@
 'use client';
 
 import React from 'react';
+import Link from 'next/link';
 import { CONTENT } from '@/data/content';
+import { ArrowUpRight } from 'lucide-react';
+
+const toSlug = (title: string) =>
+  title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
 
 export const Scene04Projects: React.FC = () => {
   return (
     <section
       id="projects"
-      className="relative py-24 px-5 sm:px-8 border-t border-white/[0.06] bg-bg"
+      className="relative py-24 sm:py-32 px-5 sm:px-8 border-t border-white/[0.06] bg-bg overflow-hidden"
     >
-      <video
-        autoPlay
-        muted
-        loop
-        playsInline
-        preload="none"
-        poster="/posters/projects-bg.png"
-        className="fixed inset-0 w-full h-full object-cover opacity-15 pointer-events-none -z-10"
-      >
-        <source src="/videos/projects-bg.webm" type="video/webm" />
-      </video>
-
-      <div className="max-w-5xl mx-auto space-y-12">
-        <div className="space-y-2">
+      <div className="max-w-6xl mx-auto space-y-12">
+        <div className="scroll-reveal space-y-2">
           <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan">
             04 {'//'} PROJECTS
           </p>
@@ -34,72 +27,40 @@ export const Scene04Projects: React.FC = () => {
           </h2>
         </div>
 
-        {/* Sticky Card Stack */}
-        <div className="space-y-8">
-          {CONTENT.projects.map((p, idx) => (
-            <article
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {CONTENT.projects.map((p, i) => (
+            <Link
               key={p.number}
+              href={`/projects/${toSlug(p.title)}`}
               data-cursor="VIEW"
-              style={{ top: `${96 + idx * 14}px` }}
-              className="sticky cyber-card rounded-2xl p-6 sm:p-10 space-y-5 shadow-[0_-12px_40px_rgba(5,7,13,0.8)]"
+              className={`cyber-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6 group hover:-translate-y-1 transition-all duration-300 ${
+                i === 0 ? 'lg:col-span-2' : ''
+              }`}
             >
-              <div className="flex items-center justify-between">
-                <span className="font-mono text-3xl sm:text-4xl font-bold text-cyan">
-                  {p.number}
-                </span>
-                <span className="w-2.5 h-2.5 rounded-full bg-violet" />
+              <div className="space-y-3">
+                <div className="flex items-center justify-between">
+                  <span className="font-mono text-xs text-cyan">{p.number}</span>
+                  <ArrowUpRight className="w-4 h-4 text-text-muted group-hover:text-cyan transition-colors" />
+                </div>
+                <h3 className="font-display font-bold text-xl sm:text-2xl text-text-main group-hover:text-cyan transition-colors">
+                  {p.title}
+                </h3>
+                <p className="font-sans text-sm text-text-muted leading-relaxed">
+                  {p.pitch}
+                </p>
               </div>
 
-              <h3 className="font-display font-bold text-2xl sm:text-3xl text-text-main">
-                {p.title}
-              </h3>
-
-              <p className="font-sans text-sm sm:text-base text-text-muted">
-                {p.pitch}
-              </p>
-
-              <ul className="space-y-1.5 text-sm text-text-muted">
-                {p.bullets.map((b, i) => (
-                  <li key={i}>• {b}</li>
-                ))}
-              </ul>
-
-              <div className="flex flex-wrap gap-2 pt-1">
-                {p.tags.map((t) => (
+              <div className="flex flex-wrap gap-1.5 pt-2 border-t border-white/[0.06]">
+                {p.tags.slice(0, 4).map((t) => (
                   <span
                     key={t}
-                    className="font-mono text-xs px-3 py-1 rounded bg-white/[0.04] border border-white/[0.08] text-text-muted"
+                    className="font-mono text-[11px] px-2.5 py-0.5 rounded bg-white/[0.04] border border-white/[0.08] text-text-muted"
                   >
                     {t}
                   </span>
                 ))}
               </div>
-
-              {(p.github !== '#' || p.live !== '#') && (
-                <div className="flex gap-3 pt-2">
-                  {p.github !== '#' && (
-                    <a
-                      href={p.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono text-xs px-4 py-2 rounded-lg cyber-card text-text-main hover:text-cyan"
-                    >
-                      [GitHub]
-                    </a>
-                  )}
-                  {p.live !== '#' && (
-                    <a
-                      href={p.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="font-mono text-xs px-4 py-2 rounded-lg bg-cyan text-bg font-semibold"
-                    >
-                      [Live Demo]
-                    </a>
-                  )}
-                </div>
-              )}
-            </article>
+            </Link>
           ))}
         </div>
       </div>

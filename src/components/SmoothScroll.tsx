@@ -34,7 +34,40 @@ export const SmoothScroll: React.FC<{ children: React.ReactNode }> = ({ children
     };
     window.addEventListener('resize', onResize, { passive: true });
 
+    // Bidirectional scroll-scrubbed fade-in / fade-out for .scroll-reveal elements
+    const revealCtx = gsap.context(() => {
+      gsap.utils.toArray<HTMLElement>('.scroll-reveal').forEach((el) => {
+        gsap.fromTo(
+          el,
+          { opacity: 0.12, y: 28 },
+          {
+            opacity: 1,
+            y: 0,
+            ease: 'power2.out',
+            scrollTrigger: {
+              trigger: el,
+              start: 'top 92%',
+              end: 'top 62%',
+              scrub: 0.5,
+            },
+          }
+        );
+        gsap.to(el, {
+          opacity: 0.25,
+          y: -20,
+          ease: 'power1.in',
+          scrollTrigger: {
+            trigger: el,
+            start: 'bottom 32%',
+            end: 'bottom 5%',
+            scrub: 0.5,
+          },
+        });
+      });
+    });
+
     return () => {
+      revealCtx.revert();
       window.removeEventListener('resize', onResize);
       gsap.ticker.remove(tick);
       lenis.destroy();

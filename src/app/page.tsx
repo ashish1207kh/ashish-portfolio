@@ -10,6 +10,7 @@ import { Scene02Arsenal } from '@/components/scenes/Scene02Arsenal';
 import { Scene03Missions } from '@/components/scenes/Scene03Missions';
 import { Scene04Projects } from '@/components/scenes/Scene04Projects';
 import { Scene05Credentials } from '@/components/scenes/Scene05Credentials';
+import { ReelSlider } from '@/components/ReelSlider';
 import { Scene06Contact } from '@/components/scenes/Scene06Contact';
 
 export default function Home() {
@@ -29,6 +30,7 @@ export default function Home() {
           <Scene03Missions />
           <Scene04Projects />
           <Scene05Credentials />
+          <ReelSlider />
           <Scene06Contact />
         </main>
       </div>
