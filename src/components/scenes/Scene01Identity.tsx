@@ -266,7 +266,7 @@ export const Scene01Identity: React.FC<{
           >
             {CONTENT.name}
           </h1>
-          <p className="font-mono text-sm sm:text-lg text-violet h-7">
+          <p className="font-mono text-sm sm:text-lg text-text-main md:text-violet h-7">
             {roleText}
             <span className="inline-block w-0.5 h-4 bg-cyan ml-1 animate-pulse" />
           </p>
