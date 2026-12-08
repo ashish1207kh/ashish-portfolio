@@ -29,9 +29,14 @@ export const Navbar: React.FC = () => {
       >
         <Link
           href="/"
-          className="font-display font-bold text-lg tracking-tight text-text-main whitespace-nowrap shrink-0"
+          className="inline-flex items-center gap-2.5 font-display font-bold text-lg tracking-tight text-text-main whitespace-nowrap shrink-0"
         >
-          ASHISH N<span className="text-cyan">.</span>
+          <span className="w-8 h-8 rounded-lg bg-[#05070D] border border-cyan/40 flex items-center justify-center font-display font-extrabold text-xs text-text-main">
+            AN<span className="text-cyan">.</span>
+          </span>
+          <span>
+            ASHISH N<span className="text-cyan">.</span>
+          </span>
         </Link>
 
         {/* Desktop Pill Navigation */}

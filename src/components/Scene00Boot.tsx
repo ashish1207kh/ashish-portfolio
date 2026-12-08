@@ -2,68 +2,51 @@
 
 import React, { useEffect, useState } from 'react';
 
-const LINES = [
-  '> initializing ashish.sys',
-  '> loading modules: security, fullstack, network',
-  '> establishing secure connection…',
-  '> access granted',
-];
-
 export const Scene00Boot: React.FC<{ ready: boolean; progress: number }> = ({
   ready,
   progress,
 }) => {
-  const [lineIndex, setLineIndex] = useState(0);
   const [split, setSplit] = useState(false);
   const [hidden, setHidden] = useState(false);
 
   useEffect(() => {
-    const t = setInterval(() => {
-      setLineIndex((i) => (i < LINES.length - 1 ? i + 1 : i));
-    }, 280);
-    return () => clearInterval(t);
-  }, []);
-
-  useEffect(() => {
-    if (ready && lineIndex >= LINES.length - 1) {
-      const t1 = setTimeout(() => setSplit(true), 220);
-      const t2 = setTimeout(() => setHidden(true), 900);
+    if (ready) {
+      const t1 = setTimeout(() => setSplit(true), 180);
+      const t2 = setTimeout(() => setHidden(true), 850);
       return () => {
         clearTimeout(t1);
         clearTimeout(t2);
       };
     }
-  }, [ready, lineIndex]);
+  }, [ready]);
 
   if (hidden) return null;
 
   return (
     <div aria-hidden="true" className="fixed inset-0 z-50 pointer-events-none">
-      {/* Top half */}
       <div
-        className={`absolute top-0 left-0 right-0 h-1/2 bg-black transition-transform duration-700 ease-in-out ${
+        className={`absolute top-0 left-0 right-0 h-1/2 bg-[#05070D] transition-transform duration-700 ease-in-out ${
           split ? '-translate-y-full' : 'translate-y-0'
         }`}
       />
-      {/* Bottom half */}
       <div
-        className={`absolute bottom-0 left-0 right-0 h-1/2 bg-black transition-transform duration-700 ease-in-out ${
+        className={`absolute bottom-0 left-0 right-0 h-1/2 bg-[#05070D] transition-transform duration-700 ease-in-out ${
           split ? 'translate-y-full' : 'translate-y-0'
         }`}
       />
-      {/* Terminal text */}
       <div
-        className={`relative z-10 h-full flex flex-col items-center justify-center px-6 transition-opacity duration-300 ${
+        className={`relative z-10 h-full flex flex-col items-center justify-center gap-5 px-6 transition-opacity duration-300 ${
           split ? 'opacity-0' : 'opacity-100'
         }`}
       >
-        <div className="w-full max-w-md space-y-2 font-mono text-xs sm:text-sm text-cyan">
-          {LINES.slice(0, lineIndex + 1).map((l) => (
-            <div key={l}>{l}</div>
-          ))}
-          <div className="pt-3 text-text-muted">
-            LOADING FRAMES: <span className="text-cyan">{Math.min(100, progress)}%</span>
-          </div>
+        <div className="font-display font-bold text-3xl sm:text-4xl tracking-tight text-text-main">
+          ASHISH N<span className="text-cyan">.</span>
+        </div>
+        <div className="w-48 h-[2px] bg-white/10 rounded-full overflow-hidden">
+          <div
+            className="h-full bg-gradient-to-r from-cyan to-violet transition-all duration-150"
+            style={{ width: `${Math.min(100, Math.max(8, progress))}%` }}
+          />
         </div>
       </div>
     </div>
