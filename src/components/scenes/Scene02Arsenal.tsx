@@ -1,8 +1,9 @@
 'use client';
 
 import React, { useState, useEffect } from 'react';
-import { CONTENT } from '@/data/content';
+import { useSound } from 'react-sounds';
 import { Volume2, VolumeX } from 'lucide-react';
+import { CONTENT } from '@/data/content';
 
 interface KeySkill {
   name: string;
@@ -29,39 +30,19 @@ const KEY_SKILLS: KeySkill[] = CONTENT.skills
     color: KEY_COLORS[i % KEY_COLORS.length],
   }));
 
-function playClick() {
-  try {
-    const AudioCtx = window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-    osc.type = 'triangle';
-    osc.frequency.setValueAtTime(520, ctx.currentTime);
-    osc.frequency.exponentialRampToValueAtTime(140, ctx.currentTime + 0.045);
-    gain.gain.setValueAtTime(0.08, ctx.currentTime);
-    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.045);
-    osc.connect(gain);
-    gain.connect(ctx.destination);
-    osc.start();
-    osc.stop(ctx.currentTime + 0.05);
-  } catch {
-    // ignore audio errors
-  }
-}
-
 export const Scene02Arsenal: React.FC = () => {
   const [selectedCat, setSelectedCat] = useState<string>('All');
   const [active, setActive] = useState<KeySkill>(KEY_SKILLS[0]);
   const [pressedKey, setPressedKey] = useState<string | null>(null);
-  const [soundOn, setSoundOn] = useState(false);
+  const [soundOn, setSoundOn] = useState(true);
+  const { play } = useSound('ui/button_soft');
 
   const categories = ['All', ...CONTENT.skills.map((s) => s.category)];
 
   const triggerKey = (skill: KeySkill) => {
     setActive(skill);
     setPressedKey(skill.key);
-    if (soundOn) playClick();
+    if (soundOn) play();
     setTimeout(() => setPressedKey(null), 150);
   };
 
@@ -72,13 +53,13 @@ export const Scene02Arsenal: React.FC = () => {
       if (match) {
         setActive(match);
         setPressedKey(k);
-        if (soundOn) playClick();
+        if (soundOn) play();
         setTimeout(() => setPressedKey(null), 150);
       }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [soundOn]);
+  }, [soundOn, play]);
 
   return (
     <section
@@ -86,7 +67,6 @@ export const Scene02Arsenal: React.FC = () => {
       className="relative py-24 sm:py-32 px-5 sm:px-8 overflow-hidden border-t border-white/[0.06] bg-bg"
     >
       <div className="max-w-7xl mx-auto space-y-8">
-        {/* Top Row: Title + Click Sound Toggle */}
         <div className="scroll-reveal flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">
             <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan">
@@ -113,11 +93,10 @@ export const Scene02Arsenal: React.FC = () => {
             }`}
           >
             {soundOn ? <Volume2 className="w-3.5 h-3.5" /> : <VolumeX className="w-3.5 h-3.5" />}
-            <span>Click Sound: {soundOn ? 'ON' : 'OFF'}</span>
+            <span>SFX: {soundOn ? 'ON' : 'OFF'}</span>
           </button>
         </div>
 
-        {/* Category Filter Pills */}
         <div className="flex flex-wrap gap-2">
           {categories.map((cat) => (
             <button
@@ -142,11 +121,9 @@ export const Scene02Arsenal: React.FC = () => {
           ))}
         </div>
 
-        {/* Split Layout: Live HUD (Left) + 5x5 3D Tactile Macro-Pad (Right) */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center pt-2">
           {/* Left: Live HUD */}
           <div className="lg:col-span-5 relative rounded-2xl bg-[#0B1224] border border-cyan/35 p-6 sm:p-8 shadow-[0_0_40px_rgba(0,229,255,0.12)] space-y-6">
-            {/* Top sensor dot */}
             <div className="absolute -top-2.5 left-1/2 -translate-x-1/2 w-5 h-5 rounded-full bg-[#05070D] border-2 border-cyan flex items-center justify-center">
               <span className="w-2 h-2 rounded-full bg-cyan" />
             </div>
