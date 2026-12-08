@@ -4,6 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { useSound } from 'react-sounds';
 import { Volume2, VolumeX } from 'lucide-react';
 import { CONTENT } from '@/data/content';
+import { SkillsKeyboard3D, KeySkill3D } from '@/components/three/SkillsKeyboard3D';
 
 interface KeySkill {
   name: string;
@@ -154,52 +155,15 @@ export const Scene02Arsenal: React.FC = () => {
             </div>
           </div>
 
-          {/* Right: Dark Matte 3D Tactile Macro-Pad */}
-          <div className="lg:col-span-7 flex justify-center py-4">
-            <div
-              className="p-4 sm:p-6 rounded-3xl bg-[#1A1817] border-4 border-[#2C2826] shadow-[0_35px_80px_rgba(0,0,0,0.95)]"
-              style={{
-                transform: 'perspective(1100px) rotateX(28deg) rotateY(-18deg) rotateZ(8deg)',
-                transformStyle: 'preserve-3d',
-              }}
-            >
-              <div className="grid grid-cols-5 gap-2.5 sm:gap-3">
-                {KEY_SKILLS.map((skill) => {
-                  const isSelected = active.name === skill.name;
-                  const isDimmed = selectedCat !== 'All' && skill.category !== selectedCat;
-                  const isPressed = pressedKey === skill.key;
-
-                  return (
-                    <button
-                      key={skill.name}
-                      type="button"
-                      onClick={() => triggerKey(skill)}
-                      className={`relative w-14 h-14 sm:w-16 sm:h-16 rounded-xl p-1.5 flex flex-col justify-between text-left transition-all duration-100 cursor-pointer ${
-                        isDimmed ? 'opacity-25' : 'opacity-100'
-                      } ${isSelected ? 'ring-2 ring-white' : ''}`}
-                      style={{
-                        backgroundColor: skill.color,
-                        transform: isPressed
-                          ? 'translateY(4px) scale(0.96)'
-                          : isSelected
-                          ? 'translateY(-3px)'
-                          : 'translateY(0)',
-                        boxShadow: isPressed
-                          ? '0 2px 0 rgba(0,0,0,0.6)'
-                          : '0 6px 0 rgba(0,0,0,0.55)',
-                      }}
-                    >
-                      <span className="font-mono text-[9px] text-white/80 font-bold">
-                        {skill.key}
-                      </span>
-                      <span className="font-sans text-[9px] sm:text-[10px] font-bold text-white leading-tight line-clamp-2">
-                        {skill.name}
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
+          {/* Right: Real Three.js 3D Beveled Keycap Macro-Pad */}
+          <div className="lg:col-span-7 flex justify-center">
+            <SkillsKeyboard3D
+              skills={KEY_SKILLS as KeySkill3D[]}
+              activeName={active.name}
+              pressedKey={pressedKey}
+              selectedCat={selectedCat}
+              onSelect={triggerKey}
+            />
           </div>
         </div>
       </div>
