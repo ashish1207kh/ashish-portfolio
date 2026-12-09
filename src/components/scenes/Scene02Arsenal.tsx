@@ -128,7 +128,7 @@ const SkillTile: React.FC<{ item: string; index: number }> = ({
 
   return (
     <div
-      className="group relative flex flex-col items-center justify-start gap-3 w-24 sm:w-28 py-2 px-2 text-center transition-transform duration-300 hover:scale-110"
+      className="group relative flex flex-col items-center justify-start gap-2.5 sm:gap-3 w-20 sm:w-28 py-2 px-1.5 sm:px-2 text-center transition-transform duration-300 hover:scale-110"
       style={{
         animation: `floatCircle 4.2s ease-in-out ${(index % 6) * 0.45}s infinite`,
       }}

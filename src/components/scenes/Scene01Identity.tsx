@@ -308,15 +308,21 @@ export const Scene01Identity: React.FC<{
         </div>
 
         {/* 40-60% STATS */}
-        <div className="s1-stats opacity-0 absolute left-5 sm:left-8 right-5 md:right-auto max-w-lg w-full pointer-events-none">
-          <div className="grid grid-cols-2 gap-4">
+        <div className="s1-stats opacity-0 absolute left-5 sm:left-8 right-5 md:right-auto max-w-lg w-auto sm:w-full pointer-events-none">
+          <p className="font-mono text-xs uppercase tracking-[0.25em] text-cyan mb-2">
+            01 {'//'} METRICS
+          </p>
+          <h2 className="font-display font-bold text-2xl sm:text-4xl text-text-main tracking-[-0.03em] mb-4">
+            By the numbers.
+          </h2>
+          <div className="grid grid-cols-2 gap-3 sm:gap-4">
             {CONTENT.stats.map((s) => (
-              <div key={s.label} className="cyber-card rounded-xl p-5">
-                <div className="font-display font-bold text-3xl sm:text-4xl text-cyan">
+              <div key={s.label} className="cyber-card rounded-xl p-3.5 sm:p-5">
+                <div className="font-display font-bold text-2xl sm:text-4xl text-cyan">
                   {s.value}
                   {s.suffix || ''}
                 </div>
-                <div className="font-mono text-xs text-text-muted mt-1">{s.label}</div>
+                <div className="font-mono text-[11px] sm:text-xs text-text-muted mt-1">{s.label}</div>
               </div>
             ))}
           </div>
