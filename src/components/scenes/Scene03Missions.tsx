@@ -33,7 +33,10 @@ export const Scene03Missions: React.FC = () => {
             >
               {/* Left: Dates & Company */}
               <div className="md:col-span-4 space-y-1">
-                <span className="font-mono text-xs text-cyan">{exp.dates}</span>
+                <div className="inline-flex items-center gap-2">
+                  <span className="w-2 h-2 rounded-full bg-cyan shadow-[0_0_10px_#00E5FF]" />
+                  <span className="font-mono text-xs text-cyan">{exp.dates}</span>
+                </div>
                 <div className="font-mono text-sm text-text-muted group-hover:text-text-main transition-colors">
                   {exp.company}
                 </div>

@@ -206,8 +206,9 @@ export const Scene01Identity: React.FC<{
         },
       });
 
-      // 0-20% Hero -> fade out
-      tl.to('.s1-hero', { opacity: 0, y: -24, duration: 0.06 }, 0.18);
+      // 0-20% Hero -> fade out, face shifts right for About
+      tl.to('.s1-hero', { opacity: 0, y: -24, duration: 0.06 }, 0.18)
+        .to(wrap, { xPercent: window.innerWidth >= 768 ? 20 : 0, duration: 0.12 }, 0.18);
       // 20-40% Identity/About
       tl.fromTo('.s1-about', { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.06 }, 0.20)
         .to('.s1-about', { opacity: 0, y: -24, duration: 0.06 }, 0.38);
@@ -220,8 +221,8 @@ export const Scene01Identity: React.FC<{
         .to('.s1-w2', { opacity: 1, duration: 0.04 }, 0.67)
         .to('.s1-w3', { opacity: 1, duration: 0.04 }, 0.71)
         .to('.s1-what', { opacity: 0, y: -24, duration: 0.06 }, 0.78);
-      // 80-100% Canvas darkens & scales to 0.92 with rounded corners
-      tl.to(wrap, { scale: 0.92, borderRadius: '24px', opacity: 0.2, duration: 0.15 }, 0.82);
+      // 80-100% Canvas re-centers, darkens & scales to 0.92 with rounded corners
+      tl.to(wrap, { xPercent: 0, scale: 0.92, borderRadius: '24px', opacity: 0.2, duration: 0.15 }, 0.82);
     }, sectionRef);
 
     return () => {

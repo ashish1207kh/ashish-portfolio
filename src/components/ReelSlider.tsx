@@ -62,7 +62,7 @@ export const ReelSlider: React.FC = () => {
               <ChevronLeft className="w-4 h-4" />
             </button>
 
-            <div className="flex items-center gap-1.5 px-2.5 py-2 rounded-2xl bg-black/85 backdrop-blur-md border border-white/15 overflow-x-auto scrollbar-none">
+            <div className="flex items-center gap-1.5 px-2.5 py-2 rounded-2xl bg-black/85 backdrop-blur-md border border-white/15 overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
               {ITEMS.map((item, i) => {
                 const isAct = i === active;
                 return (

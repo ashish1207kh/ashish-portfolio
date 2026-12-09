@@ -15,6 +15,7 @@
 html,
 body {
   background-color: #05070D;
+  background-image: radial-gradient(ellipse 80% 45% at 50% 0%, rgba(0, 229, 255, 0.07), transparent 70%);
   color: #E6EAF2;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
@@ -47,8 +48,8 @@ body {
 }
 
 .cyber-card:hover {
-  border-color: rgba(0, 229, 255, 0.35);
-  box-shadow: 0 0 28px rgba(0, 229, 255, 0.09);
+  border-color: rgba(0, 229, 255, 0.38);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(0, 229, 255, 0.1);
 }
 
 *:focus-visible {

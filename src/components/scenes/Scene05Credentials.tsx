@@ -65,11 +65,14 @@ export const Scene05Credentials: React.FC = () => {
                 className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08] last:border-0 cursor-pointer hover:text-cyan transition-colors"
               >
                 <span className="text-sm text-text-main">{c.title}</span>
-                {c.status === 'in-progress' && (
-                  <span className="shrink-0 font-mono text-[10px] px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300">
-                    IN PROGRESS — JAN 2027
-                  </span>
-                )}
+                <div className="flex items-center gap-2 shrink-0">
+                  {c.status === 'in-progress' && (
+                    <span className="font-mono text-[10px] px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300">
+                      IN PROGRESS — JAN 2027
+                    </span>
+                  )}
+                  <span className="font-mono text-[10px] text-cyan opacity-70">Inspect ↗</span>
+                </div>
               </li>
             ))}
           </ul>
