@@ -95,15 +95,15 @@ export const HudAndProgress: React.FC = () => {
       <div className="hidden md:block fixed inset-0 pointer-events-none z-50" aria-hidden="true">
         <div
           ref={dotRef}
-          className="fixed top-0 left-0 -ml-1 -mt-1 w-2 h-2 rounded-full bg-cyan"
+          className="fixed top-0 left-0 -ml-[3px] -mt-[3px] w-1.5 h-1.5 rounded-full bg-cyan shadow-[0_0_8px_#00E5FF]"
         />
         <div
           ref={ringRef}
-          className={`fixed top-0 left-0 -ml-[18px] -mt-[18px] w-9 h-9 rounded-full border border-cyan/50 flex items-center justify-center text-[8px] font-mono text-cyan transition-transform duration-150 ${
-            cursorLabel ? 'scale-150 bg-cyan/10' : ''
+          className={`fixed top-0 left-0 -ml-4 -mt-4 w-8 h-8 rounded-lg border border-cyan/55 flex items-center justify-center text-[8px] font-mono font-bold tracking-wider text-cyan transition-all duration-150 ${
+            cursorLabel ? 'scale-150 bg-cyan/15 border-cyan' : 'rotate-45'
           }`}
         >
-          {cursorLabel}
+          <span className={cursorLabel ? '' : '-rotate-45'}>{cursorLabel}</span>
         </div>
       </div>
     </>
