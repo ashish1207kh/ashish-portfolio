@@ -349,7 +349,7 @@ export const CONTENT = {
     email: 'ashishmails06@gmail.com',
     phone: '+91 81220 79494',
     location: 'Chennai, India',
-    linkedin: 'https://www.linkedin.com/in/ashish-naveen',
+    linkedin: 'https://www.linkedin.com/in/ashish0807',
     github: 'https://github.com/ashish1207kh',
   },
   resume: '/resume/ashish-n-resume.pdf',

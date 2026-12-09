@@ -77,7 +77,7 @@ const jsonLd = {
     addressCountry: 'IN',
   },
   sameAs: [
-    'https://www.linkedin.com/in/ashish-naveen',
+    'https://www.linkedin.com/in/ashish0807',
     'https://github.com/ashish1207kh',
   ],
 };
