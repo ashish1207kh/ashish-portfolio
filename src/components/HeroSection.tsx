@@ -264,7 +264,7 @@ export const HeroSection: React.FC = () => {
         className="hero-side-control lg:hidden text-center px-5 pt-3 space-y-1 z-20"
       >
         <p className="font-display font-medium text-lg leading-tight text-ink">
-          Cybersecurity &amp; Networking.
+          Ashish N &mdash; Cybersecurity &amp; Networking.
         </p>
         <p className="text-sm text-muted">
           CompTIA Security+ (823/900) · VAPT &amp; SOC.

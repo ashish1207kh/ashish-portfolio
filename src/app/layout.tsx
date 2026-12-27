@@ -45,10 +45,6 @@ export const metadata: Metadata = {
   metadataBase: new URL(origin),
   ...sectionMeta('home'),
   authors: [{ name: CONTENT.name, url: origin }],
-  icons: {
-    icon: '/icon.svg',
-    apple: '/icon.svg',
-  },
   robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
 };
 
