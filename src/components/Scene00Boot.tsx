@@ -80,7 +80,7 @@ export const Scene00Boot: React.FC<{ ready: boolean; progress: number }> = ({
           </h1>
 
           <p className="mt-4 font-mono text-xs sm:text-sm md:text-base tracking-wide text-[#00E5FF]">
-            Full-Stack Developer &middot; Cyber Security Analyst &middot; Network Security Engineer
+            VAPT &middot; Network Security &middot; Security Operations
           </p>
 
           <p className="mt-3 font-mono text-[10px] sm:text-xs tracking-[0.26em] uppercase text-[#8A93A6]/80">

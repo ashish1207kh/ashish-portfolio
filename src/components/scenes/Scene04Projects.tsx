@@ -26,7 +26,7 @@ export const Scene04Projects: React.FC = () => {
     if (filter === 'ALL') return true;
     const t = p.tags.join(' ').toLowerCase();
     if (filter === 'Security') return /soc|nmap|crypto|phishing|aes|bgp|security/.test(t);
-    if (filter === 'AI / ML') return /lstm|forest|vision|yolo|openvino|bedrock/.test(t);
+    if (filter === 'AI / ML') return /lstm|forest|vision|ai security|yolo|openvino|bedrock/.test(t);
     if (filter === 'Full-Stack') return /react|node|express|mysql|web|solidity/.test(t);
     if (filter === 'Hardware') return /embedded|iot|drone|robotics|pixhawk/.test(t);
     return true;

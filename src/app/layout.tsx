@@ -26,16 +26,16 @@ const jetbrainsMono = JetBrains_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL('https://ashishcybersec.site'),
   title: {
-    default: 'Ashish N — Full-Stack Developer & Cyber Security Analyst',
+    default: 'Ashish N — Cybersecurity Undergraduate | VAPT, Network Security & Security Operations',
     template: '%s | Ashish N',
   },
   description:
-    'Portfolio of Ashish N — Final-year B.E. CSE (Cyber Security) student, Full-Stack Developer, Cyber Security Analyst, and Network Security Engineer based in Chennai.',
+    'Ashish N is a final-year cybersecurity student in Chennai. Explore his projects in network monitoring, incident response, web security and full-stack development.',
   keywords: [
     'Ashish N',
     'Full-Stack Developer',
     'Cyber Security Analyst',
-    'Network Security Engineer',
+    'Network Security', 'VAPT', 'Security Operations',
     'SentinelGrid-SOC',
     'BGP Self-Healing',
     'Chennai',
@@ -45,7 +45,7 @@ export const metadata: Metadata = {
   creator: 'Ashish N',
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Ashish N — Full-Stack Developer & Cyber Security Analyst',
+    title: 'Ashish N — Cybersecurity Undergraduate | VAPT, Network Security & Security Operations',
     description:
       'I build secure, fast web applications — and the systems that defend them.',
     url: 'https://ashishcybersec.site',
@@ -55,7 +55,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Ashish N — Full-Stack Developer & Cyber Security Analyst',
+    title: 'Ashish N — Cybersecurity Undergraduate | VAPT, Network Security & Security Operations',
     description:
       'I build secure, fast web applications — and the systems that defend them.',
     images: ['/images/og-image.jpg'],
@@ -69,7 +69,7 @@ const jsonLd = {
   name: 'Ashish N',
   url: 'https://ashishcybersec.site',
   email: 'mailto:ashishmails06@gmail.com',
-  jobTitle: 'Full-Stack Developer & Cyber Security Analyst',
+  jobTitle: 'Cybersecurity Undergraduate | VAPT, Network Security & Security Operations',
   address: {
     '@type': 'PostalAddress',
     addressLocality: 'Chennai',
@@ -77,7 +77,7 @@ const jsonLd = {
     addressCountry: 'IN',
   },
   sameAs: [
-    'https://www.linkedin.com/in/ashish0807',
+    'https://www.linkedin.com/in/ashish-naveen',
     'https://github.com/ashish1207kh',
   ],
 };
