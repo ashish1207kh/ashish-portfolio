@@ -3,59 +3,93 @@
 @tailwind utilities;
 
 :root {
-  --bg: #04060C;
-  --surface: #0A0F1E;
-  --text: #F1F5F9;
-  --muted: #94A3B8;
-  --cyan: #00F0FF;
-  --violet: #8B5CF6;
-  --radium: #39FF14;
-  --warning: #FF3B5C;
+  --bg: #FAFAFA;
+  --surface: #FFFFFF;
+  --ink: #101010;
+  --muted: #777777;
+  --accent: #0057FF;
+  --accent-soft: #EAF2FF;
+  --border: #E5E7EB;
+  --footer: #080808;
+}
+
+html {
+  scroll-behavior: auto;
 }
 
 html,
 body {
-  background-color: #04060C;
-  background-image:
-    radial-gradient(ellipse 75% 45% at 50% 0%, rgba(0, 240, 255, 0.08), transparent 70%),
-    radial-gradient(ellipse 55% 40% at 85% 20%, rgba(139, 92, 246, 0.06), transparent 70%);
-  color: #F1F5F9;
-  overflow-x: hidden;
+  background-color: #FAFAFA;
+  color: #101010;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
 }
 
-/* Subtle 2% scanline texture overlay */
-.scanlines::after {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 45;
-  opacity: 0.02;
-  background: repeating-linear-gradient(
-    to bottom,
-    #ffffff 0px,
-    #ffffff 1px,
-    transparent 1px,
-    transparent 3px
-  );
+::selection {
+  background: #EAF2FF;
+  color: #0057FF;
 }
 
-/* Cyber-Ops Glass Card */
-.cyber-card {
-  background: rgba(11, 16, 32, 0.6);
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  transition: border-color 0.25s ease, box-shadow 0.25s ease;
+/* Custom focus accessibility */
+:focus-visible {
+  outline: 2px solid #0057FF;
+  outline-offset: 2px;
 }
 
-.cyber-card:hover {
-  border-color: rgba(0, 229, 255, 0.38);
-  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.45), 0 0 28px rgba(0, 229, 255, 0.1);
+/* Orbital rings animations */
+@keyframes orbit-cw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
 }
 
-*:focus-visible {
-  outline: 2px solid #00E5FF;
-  outline-offset: 3px;
+@keyframes orbit-ccw {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+
+.orbit-cw {
+  animation: orbit-cw 48s linear infinite;
+}
+
+.orbit-ccw {
+  animation: orbit-ccw 64s linear infinite;
+}
+
+.orbit-counter-cw {
+  animation: orbit-ccw 48s linear infinite;
+}
+
+.orbit-counter-ccw {
+  animation: orbit-cw 64s linear infinite;
+}
+
+.orbit-paused {
+  animation-play-state: paused !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orbit-cw,
+  .orbit-ccw,
+  .orbit-counter-cw,
+  .orbit-counter-ccw {
+    animation: none !important;
+  }
+}
+
+/* Hide scrollbars cleanly where used */
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

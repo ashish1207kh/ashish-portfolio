@@ -1,11 +1,19 @@
+import { sectionMeta, SectionInfo } from '../seo';
 import { Navbar } from '@/components/Navbar';
-import { ReelSlider } from '@/components/ReelSlider';
+import { GalleryArchive } from '@/components/GalleryArchive';
+import { Footer } from '@/components/Footer';
+
+export const metadata = sectionMeta('gallery');
 
 export default function GalleryPage() {
   return (
-    <div className="min-h-screen w-full overflow-x-hidden bg-bg text-text-main pt-[72px]">
+    <div className="min-h-screen w-full bg-bg text-ink flex flex-col justify-between">
       <Navbar />
-      <ReelSlider />
+      <main className="pt-12">
+        <SectionInfo id="gallery" />
+        <GalleryArchive />
+      </main>
+      <Footer />
     </div>
   );
 }

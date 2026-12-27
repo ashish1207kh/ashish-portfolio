@@ -1,86 +1,90 @@
-import type { Metadata } from 'next';
-import { Space_Grotesk, Inter, JetBrains_Mono } from 'next/font/google';
+import type { Metadata, Viewport } from 'next';
+import localFont from 'next/font/local';
+import { Inter_Tight, Manrope } from 'next/font/google';
+import { CONTENT } from '@/data/content';
+import { origin, person, Schema, sectionMeta } from './seo';
+import { SmoothScroll } from '@/components/SmoothScroll';
 import './globals.css';
 
-const spaceGrotesk = Space_Grotesk({
-  subsets: ['latin'],
-  weight: ['500', '600', '700'],
-  variable: '--font-space-grotesk',
+const geist = localFont({
+  src: './fonts/GeistVF.woff',
+  variable: '--font-geist',
+  weight: '100 900',
   display: 'swap',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-inter',
+const geistMono = localFont({
+  src: './fonts/GeistMonoVF.woff',
+  variable: '--font-geist-mono',
+  weight: '100 900',
   display: 'swap',
 });
 
-const jetbrainsMono = JetBrains_Mono({
+const interTight = Inter_Tight({
   subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  variable: '--font-jetbrains-mono',
+  weight: ['500', '600', '700', '800'],
+  variable: '--font-inter-tight',
   display: 'swap',
 });
+
+const manrope = Manrope({
+  subsets: ['latin'],
+  weight: ['400', '500', '600', '700'],
+  variable: '--font-manrope',
+  display: 'swap',
+});
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  themeColor: '#FAFAFA',
+  colorScheme: 'light',
+};
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ashishcybersec.site'),
-  title: {
-    default: 'Ashish N — Full-Stack Developer & Cyber Security Analyst',
-    template: '%s | Ashish N',
+  metadataBase: new URL(origin),
+  ...sectionMeta('home'),
+  authors: [{ name: CONTENT.name, url: origin }],
+  icons: {
+    icon: '/icon.svg',
+    apple: '/icon.svg',
   },
-  description:
-    'Portfolio of Ashish N — Final-year B.E. CSE (Cyber Security) student, Full-Stack Developer, Cyber Security Analyst, and Network Security Engineer based in Chennai.',
-  keywords: [
-    'Ashish N',
-    'Full-Stack Developer',
-    'Cyber Security Analyst',
-    'Network Security Engineer',
-    'SentinelGrid-SOC',
-    'BGP Self-Healing',
-    'Chennai',
-    'Portfolio',
-  ],
-  authors: [{ name: 'Ashish N', url: 'https://ashishcybersec.site' }],
-  creator: 'Ashish N',
-  alternates: { canonical: '/' },
-  openGraph: {
-    title: 'Ashish N — Full-Stack Developer & Cyber Security Analyst',
-    description:
-      'I build secure, fast web applications — and the systems that defend them.',
-    url: 'https://ashishcybersec.site',
-    siteName: 'Ashish N',
-    images: ['/images/og-image.jpg'],
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Ashish N — Full-Stack Developer & Cyber Security Analyst',
-    description:
-      'I build secure, fast web applications — and the systems that defend them.',
-    images: ['/images/og-image.jpg'],
-  },
-  robots: { index: true, follow: true },
+  robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Ashish N',
-  url: 'https://ashishcybersec.site',
-  email: 'mailto:ashishmails06@gmail.com',
-  jobTitle: 'Full-Stack Developer & Cyber Security Analyst',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Chennai',
-    addressRegion: 'Tamil Nadu',
-    addressCountry: 'IN',
+const graph = [
+  {
+    '@type': 'WebSite',
+    '@id': origin + '/#site',
+    url: origin + '/',
+    name: CONTENT.name,
+    publisher: { '@id': person },
   },
-  sameAs: [
-    'https://www.linkedin.com/in/ashish0807',
-    'https://github.com/ashish1207kh',
-  ],
-};
+  {
+    '@type': 'ProfilePage',
+    '@id': origin + '/#profile',
+    url: origin + '/',
+    mainEntity: { '@id': person },
+  },
+  {
+    '@type': 'Person',
+    '@id': person,
+    name: CONTENT.name,
+    url: origin + '/',
+    image: origin + '/images/ashish-portrait-bw.png',
+    email: 'mailto:' + CONTENT.contact.email,
+    description: CONTENT.about,
+    sameAs: [CONTENT.contact.linkedin, CONTENT.contact.github],
+    homeLocation: { '@type': 'City', name: 'Chennai' },
+    knowsAbout: [
+      'Network security',
+      'Security operations',
+      'Vulnerability assessment',
+      'Full-stack web development',
+    ],
+    knowsLanguage: ['English', 'Tamil', 'Telugu'],
+  },
+];
 
 export default function RootLayout({
   children,
@@ -89,15 +93,15 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
+      lang="en-IN"
+      className={`${geist.variable} ${geistMono.variable} ${interTight.variable} ${manrope.variable}`}
     >
-      <body className="font-sans bg-bg text-text-main scanlines selection:bg-cyan/20 selection:text-cyan">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        {children}
+      <head>
+        <link rel="preload" href="/images/ashish-portrait-bw.png" as="image" />
+      </head>
+      <body className="font-sans bg-bg text-ink antialiased">
+        <Schema graph={graph} />
+        <SmoothScroll>{children}</SmoothScroll>
       </body>
     </html>
   );
