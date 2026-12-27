@@ -16,165 +16,73 @@ export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const textMaskRef = useRef<HTMLDivElement>(null);
   const scrollTextRef = useRef<HTMLDivElement>(null);
-  const exitWrapRef = useRef<HTMLDivElement>(null);
   const scrollPortraitRef = useRef<HTMLDivElement>(null);
   const word1Ref = useRef<HTMLDivElement>(null);
   const word2Ref = useRef<HTMLDivElement>(null);
   const pillSliderRef = useRef<HTMLDivElement>(null);
   const activeTabRef = useRef<0 | 1>(0);
-  const isScrolledAwayRef = useRef(false);
-  const cycleTimerRef = useRef<number | null>(null);
   const controlsHiddenRef = useRef(false);
 
   const [activeTab, setActiveTab] = useState<0 | 1>(0);
   const [controlsHidden, setControlsHidden] = useState(false);
 
-  const animateWordSwitch = (target: 0 | 1, immediateDelay = 0.26) => {
-    const word1 = word1Ref.current;
-    const word2 = word2Ref.current;
-    const pillSlider = pillSliderRef.current;
-    if (!word1 || !word2 || !pillSlider) return;
-
-    const w1Chars = word1.querySelectorAll('.character');
-    const w2Chars = word2.querySelectorAll('.character');
-
-    gsap.killTweensOf([word1, word2, w1Chars, w2Chars, pillSlider]);
-    activeTabRef.current = target;
-    setActiveTab(target);
-
-    gsap.to(pillSlider, {
-      xPercent: target === 0 ? 0 : 100,
-      duration: 0.38,
-      ease: 'power3.inOut',
-    });
-
-    if (target === 1) {
-      gsap.set(word1, { scale: 1, y: 0, opacity: 1 });
-      gsap.to(word1, { scale: 1.14, y: -6, duration: 0.44, ease: 'power2.inOut' });
-      gsap.to(w1Chars, {
-        yPercent: -115,
-        duration: 0.22,
-        stagger: 0.015,
-        ease: 'power3.in',
-        delay: Math.max(0, immediateDelay - 0.1),
-      });
-      gsap.set(word2, { scale: 1, y: 0, opacity: 1 });
-      gsap.fromTo(
-        w2Chars,
-        { yPercent: 115, filter: 'blur(0px)' },
-        {
-          yPercent: 0,
-          filter: 'blur(0px)',
-          duration: 0.44,
-          stagger: 0.042,
-          ease: 'power3.out',
-          delay: immediateDelay,
-        }
-      );
-    } else {
-      gsap.set(word2, { scale: 1, y: 0, opacity: 1 });
-      gsap.to(word2, { scale: 1.14, y: -6, duration: 0.44, ease: 'power2.inOut' });
-      gsap.to(w2Chars, {
-        yPercent: -115,
-        duration: 0.22,
-        stagger: 0.015,
-        ease: 'power3.in',
-        delay: Math.max(0, immediateDelay - 0.1),
-      });
-      gsap.set(word1, { scale: 1, y: 0, opacity: 1 });
-      gsap.fromTo(
-        w1Chars,
-        { yPercent: 115, filter: 'blur(0px)' },
-        {
-          yPercent: 0,
-          filter: 'blur(0px)',
-          duration: 0.44,
-          stagger: 0.042,
-          ease: 'power3.out',
-          delay: immediateDelay,
-        }
-      );
-    }
-  };
-
   useEffect(() => {
     const mm = gsap.matchMedia();
-
-    const clearCycleTimer = () => {
-      if (cycleTimerRef.current !== null) {
-        window.clearInterval(cycleTimerRef.current);
-        cycleTimerRef.current = null;
-      }
-    };
-
-    const startCycleTimer = () => {
-      clearCycleTimer();
-      cycleTimerRef.current = window.setInterval(() => {
-        if (document.hidden || isScrolledAwayRef.current) return;
-        const next: 0 | 1 = activeTabRef.current === 0 ? 1 : 0;
-        animateWordSwitch(next, 0.26);
-      }, 2600);
-    };
 
     const setupHero = (isTouch: boolean) => {
       const section = sectionRef.current;
       const word1 = word1Ref.current;
       const word2 = word2Ref.current;
       const scrollText = scrollTextRef.current;
-      const exitWrap = exitWrapRef.current;
       const scrollPortrait = scrollPortraitRef.current;
       const pillSlider = pillSliderRef.current;
-      if (
-        !section ||
-        !word1 ||
-        !word2 ||
-        !scrollText ||
-        !exitWrap ||
-        !scrollPortrait ||
-        !pillSlider
-      ) {
+      if (!section || !word1 || !word2 || !scrollText || !scrollPortrait || !pillSlider) {
         return;
       }
 
-      const w1Chars = word1.querySelectorAll('.character');
-      const w2Chars = word2.querySelectorAll('.character');
+      const w1Chars = word1.querySelectorAll('.char-exit');
+      const w2EnterChars = word2.querySelectorAll('.char-enter');
+      const w2ExitChars = word2.querySelectorAll('.char-exit');
       const annotations = section.querySelectorAll('.hero-annotations');
       const sideControls = section.querySelectorAll('.hero-side-control');
 
-      // Initial pose: ASHISH N. visible behind portrait, pill on tab 0
+      // Initial resting pose at scroll = 0: ASHISH N. behind portrait, pill on Ashish N.
       gsap.set(word1, { scale: 1, y: 0, opacity: 1 });
       gsap.set(word2, { scale: 1, y: 0, opacity: 1 });
       gsap.set(w1Chars, { yPercent: 0 });
-      gsap.set(w2Chars, { yPercent: 115, filter: 'blur(0px)' });
+      gsap.set(w2EnterChars, { yPercent: 115 });
+      gsap.set(w2ExitChars, { yPercent: 0, filter: 'blur(0px)' });
+      gsap.set(scrollText, { scale: 1, y: 0 });
+      gsap.set(scrollPortrait, { scale: 1, y: 0, opacity: 1 });
       gsap.set(pillSlider, { xPercent: 0 });
-      gsap.set(exitWrap, { yPercent: 0, opacity: 1, filter: 'blur(0px)' });
+      gsap.set(annotations, { opacity: 1, y: 0 });
+      gsap.set(sideControls, { opacity: 1, y: 0 });
       activeTabRef.current = 0;
       setActiveTab(0);
 
-      // Quick opening switch after 0.6s, then continuous alternating loop every 2.6s
-      const firstFlipTimer = window.setTimeout(() => {
-        if (!isScrolledAwayRef.current && !document.hidden) {
-          animateWordSwitch(1, 0.26);
-        }
-        startCycleTimer();
-      }, 650);
-
-      // 2. Reversible camera push-in pinned ScrollTrigger (normalized 0 -> 1)
+      // Single unified reversible scroll-scrubbed timeline:
+      // 0.00 -> 0.42: ASHISH N. -> PORTFOLIO + pill slides Ashish N. -> Portfolio
+      // 0.42 -> 0.60: Hold PORTFOLIO framed behind portrait
+      // 0.60 -> 1.00: Exit PORTFOLIO + annotations + portrait smoothly downward into Selected Work
       const scrollDistance = () =>
-        Math.round(window.innerHeight * (isTouch ? 1.05 : 1.55));
+        Math.round(window.innerHeight * (isTouch ? 1.45 : 2.0));
 
       const scrollTl = gsap.timeline({
         scrollTrigger: {
           id: 'hero-scroll',
           trigger: section,
           pin: true,
-          scrub: isTouch ? 0.25 : 0.42,
+          scrub: isTouch ? 0.3 : 0.55,
           anticipatePin: 1,
           invalidateOnRefresh: true,
           start: 'top top',
           end: scrollDistance,
           onUpdate: (self) => {
-            isScrolledAwayRef.current = self.progress > 0.35;
+            const nextTab: 0 | 1 = self.progress >= 0.18 ? 1 : 0;
+            if (nextTab !== activeTabRef.current) {
+              activeTabRef.current = nextTab;
+              setActiveTab(nextTab);
+            }
             const shouldHide = self.progress >= 0.72;
             if (shouldHide !== controlsHiddenRef.current) {
               controlsHiddenRef.current = shouldHide;
@@ -184,85 +92,102 @@ export const HeroSection: React.FC = () => {
         },
       });
 
-      // 0 -> 18%: Hold legibility, gentle ease
+      // Phase 1 (0.00 -> 0.42): ASHISH N. morphs smoothly into PORTFOLIO on scroll
       scrollTl.to(
-        scrollText,
-        {
-          scale: 1.035,
-          y: '-1.5vh',
-          duration: 0.18,
-          ease: 'none',
-        },
-        0
-      );
-      scrollTl.to(
-        scrollPortrait,
-        {
-          scale: 1.008,
-          y: '-0.3vh',
-          duration: 0.18,
-          ease: 'none',
-        },
-        0
-      );
-
-      // 18% -> 55%: Controlled camera push-in (background lettering travels faster than foreground face)
-      scrollTl.to(
-        scrollText,
+        word1,
         {
           scale: 1.16,
-          y: '-10vh',
-          duration: 0.37,
+          y: -6,
+          duration: 0.18,
+          ease: 'power1.inOut',
+        },
+        0
+      );
+      scrollTl.to(
+        pillSlider,
+        {
+          xPercent: 100,
+          duration: 0.18,
+          ease: 'power2.inOut',
+        },
+        0.08
+      );
+      scrollTl.to(
+        w1Chars,
+        {
+          yPercent: -115,
+          duration: 0.12,
+          stagger: 0.008,
+          ease: 'power2.in',
+        },
+        0.1
+      );
+      scrollTl.to(
+        w2EnterChars,
+        {
+          yPercent: 0,
+          duration: 0.16,
+          stagger: 0.011,
+          ease: 'power2.out',
+        },
+        0.2
+      );
+
+      // Phase 2 (0.38 -> 0.60): Hold PORTFOLIO & subtle push-in depth
+      scrollTl.to(
+        scrollText,
+        {
+          scale: 1.09,
+          y: '-4vh',
+          duration: 0.24,
           ease: 'none',
         },
-        0.18
+        0.36
       );
       scrollTl.to(
         scrollPortrait,
         {
-          scale: 1.045,
-          y: '-2vh',
-          duration: 0.37,
+          scale: 1.035,
+          y: '-1.2vh',
+          duration: 0.24,
           ease: 'none',
         },
-        0.18
+        0.36
       );
 
-      // 55% -> 80%: Active word exits smoothly UP through mask regardless of which word is active
+      // Phase 3 (0.60 -> 1.00): Now scroll down cleanly into Selected Work
       scrollTl.to(
-        exitWrap,
+        w2ExitChars,
         {
-          yPercent: -115,
-          opacity: 0.12,
+          yPercent: -118,
           filter: 'blur(1.5px)',
-          duration: 0.2,
+          stagger: 0.01,
+          duration: 0.18,
           ease: 'power2.in',
         },
-        0.55
+        0.6
       );
       scrollTl.to(
         annotations,
         {
           opacity: 0,
           y: -12,
-          stagger: 0.02,
-          duration: 0.16,
+          stagger: 0.015,
+          duration: 0.15,
           ease: 'none',
         },
-        0.55
+        0.6
       );
       scrollTl.to(
         sideControls,
         {
           opacity: 0,
           y: 10,
-          duration: 0.18,
+          duration: 0.16,
           ease: 'none',
         },
-        0.56
+        0.62
       );
-
-      // 80% -> 100%: Portrait exits upward cleanly into Selected Work with zero blank gap
       scrollTl.to(
         scrollPortrait,
         {
@@ -275,8 +200,6 @@ export const HeroSection: React.FC = () => {
       );
 
       return () => {
-        window.clearTimeout(firstFlipTimer);
-        clearCycleTimer();
         scrollTl.scrollTrigger?.kill();
         scrollTl.kill();
       };
@@ -287,29 +210,45 @@ export const HeroSection: React.FC = () => {
 
     // Reduced-motion fallback: static PORTFOLIO pose behind portrait, everything accessible
     mm.add('(prefers-reduced-motion: reduce)', () => {
-      clearCycleTimer();
       if (word1Ref.current) gsap.set(word1Ref.current, { opacity: 0 });
-      if (word2Ref.current) gsap.set(word2Ref.current.querySelectorAll('.character'), { yPercent: 0 });
+      if (word2Ref.current) {
+        gsap.set(word2Ref.current.querySelectorAll('.char-enter'), { yPercent: 0 });
+      }
       if (pillSliderRef.current) gsap.set(pillSliderRef.current, { xPercent: 100 });
       activeTabRef.current = 1;
       setActiveTab(1);
     });
 
     return () => {
-      clearCycleTimer();
       mm.revert();
     };
   }, []);
 
   const switchWord = (target: 0 | 1) => {
-    animateWordSwitch(target, 0.14);
-    if (cycleTimerRef.current !== null) {
-      window.clearInterval(cycleTimerRef.current);
-      cycleTimerRef.current = window.setInterval(() => {
-        if (document.hidden || isScrolledAwayRef.current) return;
-        const next: 0 | 1 = activeTabRef.current === 0 ? 1 : 0;
-        animateWordSwitch(next, 0.26);
-      }, 2600);
+    const st = ScrollTrigger.getById('hero-scroll');
+    if (st) {
+      const dest = target === 0 ? st.start : st.start + (st.end - st.start) * 0.48;
+      const lenis = (
+        window as unknown as {
+          __lenis?: { scrollTo: (y: number, opts?: { duration?: number }) => void };
+        }
+      ).__lenis;
+      if (lenis) {
+        lenis.scrollTo(dest, { duration: 0.75 });
+      } else {
+        window.scrollTo({ top: dest, behavior: 'smooth' });
+      }
+      return;
+    }
+
+    // Reduced-motion fallback if ScrollTrigger is inactive
+    setActiveTab(target);
+    if (pillSliderRef.current) gsap.set(pillSliderRef.current, { xPercent: target === 0 ? 0 : 100 });
+    if (word1Ref.current) gsap.set(word1Ref.current, { opacity: target === 0 ? 1 : 0 });
+    if (word2Ref.current) {
+      gsap.set(word2Ref.current.querySelectorAll('.char-enter'), {
+        yPercent: target === 1 ? 0 : 115,
+      });
     }
   };
 
@@ -349,35 +288,32 @@ export const HeroSection: React.FC = () => {
             ref={scrollTextRef}
             className="relative w-full h-full flex items-center justify-center origin-center will-change-transform"
           >
+            {/* Word 1: ASHISH N. */}
             <div
-              ref={exitWrapRef}
-              className="relative w-full h-full flex items-center justify-center will-change-transform"
+              ref={word1Ref}
+              className="hero-word absolute inset-0 flex items-center justify-center overflow-hidden font-display font-extrabold uppercase tracking-[-0.055em] leading-none text-[#18181B] whitespace-nowrap origin-center will-change-transform text-[16.2vw] sm:text-[15.2vw] lg:text-[14.2vw]"
             >
-              {/* Word 1: ASHISH N. */}
-              <div
-                ref={word1Ref}
-                className="hero-word absolute inset-0 flex items-center justify-center overflow-hidden font-display font-extrabold uppercase tracking-[-0.055em] leading-none text-[#18181B] whitespace-nowrap origin-center will-change-transform text-[16.2vw] sm:text-[15.2vw] lg:text-[14.2vw]"
-              >
-                {WORD_ONE.map((ch, i) => (
-                  <span key={i} className="inline-block overflow-hidden">
-                    <span className="character inline-block will-change-transform">
-                      {ch === ' ' ? '\u00A0' : ch}
-                    </span>
+              {WORD_ONE.map((ch, i) => (
+                <span key={i} className="inline-block overflow-hidden">
+                  <span className="char-exit inline-block will-change-transform">
+                    {ch === ' ' ? '\u00A0' : ch}
                   </span>
-                ))}
-              </div>
+                </span>
+              ))}
+            </div>
 
-              {/* Word 2: PORTFOLIO */}
-              <div
-                ref={word2Ref}
-                className="hero-word absolute inset-0 flex items-center justify-center overflow-hidden font-display font-extrabold uppercase tracking-[-0.055em] leading-none text-[#18181B] whitespace-nowrap origin-center will-change-transform text-[16.2vw] sm:text-[15.2vw] lg:text-[14.2vw]"
-              >
-                {WORD_TWO.map((ch, i) => (
-                  <span key={i} className="inline-block overflow-hidden">
-                    <span className="character inline-block will-change-transform">{ch}</span>
+            {/* Word 2: PORTFOLIO (separate enter vs exit wrappers for jitter-free scrubbed scroll) */}
+            <div
+              ref={word2Ref}
+              className="hero-word absolute inset-0 flex items-center justify-center overflow-hidden font-display font-extrabold uppercase tracking-[-0.055em] leading-none text-[#18181B] whitespace-nowrap origin-center will-change-transform text-[16.2vw] sm:text-[15.2vw] lg:text-[14.2vw]"
+            >
+              {WORD_TWO.map((ch, i) => (
+                <span key={i} className="inline-block overflow-hidden">
+                  <span className="char-enter inline-block will-change-transform">
+                    <span className="char-exit inline-block will-change-transform">{ch}</span>
                   </span>
-                ))}
-              </div>
+                </span>
+              ))}
             </div>
           </div>
         </div>
@@ -429,7 +365,7 @@ export const HeroSection: React.FC = () => {
         {/* Layer 4: Accessible H1, Actions & Resume Links */}
         <div
           aria-hidden={controlsHidden}
-          className={`hero-actions hero-side-control hidden lg:flex flex-col gap-3 absolute left-6 bottom-8 z-20 max-w-md ${
+          className={`hero-actions hero-side-control hidden lg:flex flex-col gap-3 absolute left-6 bottom-8 z-20 lg:max-w-[330px] xl:max-w-md ${
             controlsHidden ? 'pointer-events-none' : ''
           }`}
         >
@@ -484,7 +420,7 @@ export const HeroSection: React.FC = () => {
         {/* Center-Bottom Capsule Pill with Sliding Active Indicator */}
         <div
           aria-hidden={controlsHidden}
-          className={`hero-actions hero-side-control absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 lg:left-6 lg:translate-x-0 xl:left-1/2 xl:-translate-x-1/2 z-30 ${
+          className={`hero-actions hero-side-control absolute bottom-4 sm:bottom-8 left-1/2 -translate-x-1/2 z-30 ${
             controlsHidden ? 'pointer-events-none' : ''
           }`}
         >
