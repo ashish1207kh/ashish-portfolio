@@ -7,8 +7,8 @@ export const person = origin + '/#ashish';
 
 export const pages = {
   home: [
-    'Ashish N | Cybersecurity Portfolio, Chennai',
-    'Ashish N is a cybersecurity student in Chennai. Explore SentinelGrid-SOC, BGP network recovery, VAPT skills and his CompTIA Security+ result.',
+    'Ashish N — Cybersecurity & Network Security',
+    'Ashish N is a cybersecurity undergraduate in Chennai focused on VAPT, network security and security operations. He passed CompTIA Security+ with 823/900.',
   ],
   projects: [
     'Cybersecurity and Software Projects',

@@ -264,7 +264,7 @@ export const HeroSection: React.FC = () => {
         className="hero-side-control lg:hidden text-center px-5 pt-3 space-y-1 z-20"
       >
         <p className="font-display font-medium text-lg leading-tight text-ink">
-          Ashish N &mdash; Cybersecurity &amp; Networking.
+          Ashish N &mdash; Cybersecurity &amp; Network Security
         </p>
         <p className="text-sm text-muted">
           CompTIA Security+ (823/900) · VAPT &amp; SOC.
@@ -351,7 +351,7 @@ export const HeroSection: React.FC = () => {
         >
           <img
             src="/images/ashish-portrait-bw.png"
-            alt="Ashish N — Cybersecurity & Networking Portfolio"
+            alt="Ashish N, cybersecurity undergraduate in Chennai"
             width={953}
             height={1021}
             className="w-full h-auto object-contain block"
@@ -370,9 +370,9 @@ export const HeroSection: React.FC = () => {
           }`}
         >
           <h1 className="font-display font-medium text-2xl leading-snug tracking-tight text-ink">
-            Ashish N &mdash; Cybersecurity &amp; Networking.
+            Ashish N &mdash; Cybersecurity &amp; Network Security
             <br />
-            <span className="text-muted text-xl">VAPT, SOC &amp; Full-Stack Security.</span>
+            <span className="text-muted text-xl">VAPT and security operations.</span>
           </h1>
           <div className="inline-flex items-center gap-2 font-mono text-[11px] text-muted">
             <span className="h-1.5 w-1.5 rounded-full bg-emerald-500 shrink-0" />
