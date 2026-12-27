@@ -16,27 +16,123 @@ export const HeroSection: React.FC = () => {
   const sectionRef = useRef<HTMLElement>(null);
   const textMaskRef = useRef<HTMLDivElement>(null);
   const scrollTextRef = useRef<HTMLDivElement>(null);
+  const exitWrapRef = useRef<HTMLDivElement>(null);
   const scrollPortraitRef = useRef<HTMLDivElement>(null);
   const word1Ref = useRef<HTMLDivElement>(null);
   const word2Ref = useRef<HTMLDivElement>(null);
   const pillSliderRef = useRef<HTMLDivElement>(null);
-  const introTlRef = useRef<gsap.core.Timeline | null>(null);
+  const activeTabRef = useRef<0 | 1>(0);
+  const isScrolledAwayRef = useRef(false);
+  const cycleTimerRef = useRef<number | null>(null);
   const controlsHiddenRef = useRef(false);
 
   const [activeTab, setActiveTab] = useState<0 | 1>(0);
   const [controlsHidden, setControlsHidden] = useState(false);
 
+  const animateWordSwitch = (target: 0 | 1, immediateDelay = 0.26) => {
+    const word1 = word1Ref.current;
+    const word2 = word2Ref.current;
+    const pillSlider = pillSliderRef.current;
+    if (!word1 || !word2 || !pillSlider) return;
+
+    const w1Chars = word1.querySelectorAll('.character');
+    const w2Chars = word2.querySelectorAll('.character');
+
+    gsap.killTweensOf([word1, word2, w1Chars, w2Chars, pillSlider]);
+    activeTabRef.current = target;
+    setActiveTab(target);
+
+    gsap.to(pillSlider, {
+      xPercent: target === 0 ? 0 : 100,
+      duration: 0.38,
+      ease: 'power3.inOut',
+    });
+
+    if (target === 1) {
+      gsap.set(word1, { scale: 1, y: 0, opacity: 1 });
+      gsap.to(word1, { scale: 1.14, y: -6, duration: 0.44, ease: 'power2.inOut' });
+      gsap.to(w1Chars, {
+        yPercent: -115,
+        duration: 0.22,
+        stagger: 0.015,
+        ease: 'power3.in',
+        delay: Math.max(0, immediateDelay - 0.1),
+      });
+      gsap.set(word2, { scale: 1, y: 0, opacity: 1 });
+      gsap.fromTo(
+        w2Chars,
+        { yPercent: 115, filter: 'blur(0px)' },
+        {
+          yPercent: 0,
+          filter: 'blur(0px)',
+          duration: 0.44,
+          stagger: 0.042,
+          ease: 'power3.out',
+          delay: immediateDelay,
+        }
+      );
+    } else {
+      gsap.set(word2, { scale: 1, y: 0, opacity: 1 });
+      gsap.to(word2, { scale: 1.14, y: -6, duration: 0.44, ease: 'power2.inOut' });
+      gsap.to(w2Chars, {
+        yPercent: -115,
+        duration: 0.22,
+        stagger: 0.015,
+        ease: 'power3.in',
+        delay: Math.max(0, immediateDelay - 0.1),
+      });
+      gsap.set(word1, { scale: 1, y: 0, opacity: 1 });
+      gsap.fromTo(
+        w1Chars,
+        { yPercent: 115, filter: 'blur(0px)' },
+        {
+          yPercent: 0,
+          filter: 'blur(0px)',
+          duration: 0.44,
+          stagger: 0.042,
+          ease: 'power3.out',
+          delay: immediateDelay,
+        }
+      );
+    }
+  };
+
   useEffect(() => {
     const mm = gsap.matchMedia();
+
+    const clearCycleTimer = () => {
+      if (cycleTimerRef.current !== null) {
+        window.clearInterval(cycleTimerRef.current);
+        cycleTimerRef.current = null;
+      }
+    };
+
+    const startCycleTimer = () => {
+      clearCycleTimer();
+      cycleTimerRef.current = window.setInterval(() => {
+        if (document.hidden || isScrolledAwayRef.current) return;
+        const next: 0 | 1 = activeTabRef.current === 0 ? 1 : 0;
+        animateWordSwitch(next, 0.26);
+      }, 2600);
+    };
 
     const setupHero = (isTouch: boolean) => {
       const section = sectionRef.current;
       const word1 = word1Ref.current;
       const word2 = word2Ref.current;
       const scrollText = scrollTextRef.current;
+      const exitWrap = exitWrapRef.current;
       const scrollPortrait = scrollPortraitRef.current;
       const pillSlider = pillSliderRef.current;
-      if (!section || !word1 || !word2 || !scrollText || !scrollPortrait || !pillSlider) {
+      if (
+        !section ||
+        !word1 ||
+        !word2 ||
+        !scrollText ||
+        !exitWrap ||
+        !scrollPortrait ||
+        !pillSlider
+      ) {
         return;
       }
 
@@ -45,63 +141,23 @@ export const HeroSection: React.FC = () => {
       const annotations = section.querySelectorAll('.hero-annotations');
       const sideControls = section.querySelectorAll('.hero-side-control');
 
-      // 1. One-time opening timeline (0.0s -> 1.8s) on nested word wrappers (no collision with scrollText)
-      const intro = gsap.timeline({ id: 'hero' });
-      introTlRef.current = intro;
-
+      // Initial pose: ASHISH N. visible behind portrait, pill on tab 0
       gsap.set(word1, { scale: 1, y: 0, opacity: 1 });
+      gsap.set(word2, { scale: 1, y: 0, opacity: 1 });
       gsap.set(w1Chars, { yPercent: 0 });
       gsap.set(w2Chars, { yPercent: 115, filter: 'blur(0px)' });
       gsap.set(pillSlider, { xPercent: 0 });
+      gsap.set(exitWrap, { yPercent: 0, opacity: 1, filter: 'blur(0px)' });
+      activeTabRef.current = 0;
+      setActiveTab(0);
 
-      // 0.4s -> 1.0s: Outgoing word scales 1 -> 1.18 with slight upward lift behind stationary portrait
-      intro.to(
-        word1,
-        {
-          scale: 1.18,
-          y: -8,
-          duration: 0.6,
-          ease: 'power2.inOut',
-        },
-        0.4
-      );
-
-      // Simultaneous sliding active pill indicator
-      intro.to(
-        pillSlider,
-        {
-          xPercent: 100,
-          duration: 0.36,
-          ease: 'power3.inOut',
-        },
-        0.75
-      );
-      intro.call(() => setActiveTab(1), undefined, 0.93);
-
-      // 1.0s -> 1.2s: Old word clears cleanly upward through overflow mask + brief white beat
-      intro.to(
-        w1Chars,
-        {
-          yPercent: -115,
-          duration: 0.2,
-          stagger: 0.016,
-          ease: 'power3.in',
-        },
-        0.98
-      );
-
-      // 1.2s -> 1.8s: PORTFOLIO rises from below in a travelling left-to-right wave
-      intro.fromTo(
-        w2Chars,
-        { yPercent: 115 },
-        {
-          yPercent: 0,
-          duration: 0.44,
-          stagger: 0.045,
-          ease: 'power3.out',
-        },
-        1.22
-      );
+      // Quick opening switch after 0.6s, then continuous alternating loop every 2.6s
+      const firstFlipTimer = window.setTimeout(() => {
+        if (!isScrolledAwayRef.current && !document.hidden) {
+          animateWordSwitch(1, 0.26);
+        }
+        startCycleTimer();
+      }, 650);
 
       // 2. Reversible camera push-in pinned ScrollTrigger (normalized 0 -> 1)
       const scrollDistance = () =>
@@ -118,10 +174,7 @@ export const HeroSection: React.FC = () => {
           start: 'top top',
           end: scrollDistance,
           onUpdate: (self) => {
-            // Complete intro immediately if user starts scrolling early (no late intro jump)
-            if (self.progress > 0.008 && intro.progress() < 1) {
-              intro.progress(1);
-            }
+            isScrolledAwayRef.current = self.progress > 0.35;
             const shouldHide = self.progress >= 0.72;
             if (shouldHide !== controlsHiddenRef.current) {
               controlsHiddenRef.current = shouldHide;
@@ -175,13 +228,13 @@ export const HeroSection: React.FC = () => {
         0.18
       );
 
-      // 55% -> 80%: Outgoing glyphs exit UP through mask in tight left-to-right stagger; annotations retract
+      // 55% -> 80%: Active word exits smoothly UP through mask regardless of which word is active
       scrollTl.to(
-        w2Chars,
+        exitWrap,
         {
-          yPercent: -118,
+          yPercent: -115,
+          opacity: 0.12,
           filter: 'blur(1.5px)',
-          stagger: 0.015,
           duration: 0.2,
           ease: 'power2.in',
         },
@@ -222,7 +275,8 @@ export const HeroSection: React.FC = () => {
       );
 
       return () => {
-        intro.kill();
+        window.clearTimeout(firstFlipTimer);
+        clearCycleTimer();
         scrollTl.scrollTrigger?.kill();
         scrollTl.kill();
       };
@@ -233,47 +287,29 @@ export const HeroSection: React.FC = () => {
 
     // Reduced-motion fallback: static PORTFOLIO pose behind portrait, everything accessible
     mm.add('(prefers-reduced-motion: reduce)', () => {
+      clearCycleTimer();
       if (word1Ref.current) gsap.set(word1Ref.current, { opacity: 0 });
       if (word2Ref.current) gsap.set(word2Ref.current.querySelectorAll('.character'), { yPercent: 0 });
       if (pillSliderRef.current) gsap.set(pillSliderRef.current, { xPercent: 100 });
+      activeTabRef.current = 1;
       setActiveTab(1);
     });
 
-    return () => mm.revert();
+    return () => {
+      clearCycleTimer();
+      mm.revert();
+    };
   }, []);
 
   const switchWord = (target: 0 | 1) => {
-    setActiveTab(target);
-    if (!word1Ref.current || !word2Ref.current || !pillSliderRef.current) return;
-    if (introTlRef.current && introTlRef.current.progress() < 1) {
-      introTlRef.current.progress(1);
-    }
-
-    const w1Chars = word1Ref.current.querySelectorAll('.character');
-    const w2Chars = word2Ref.current.querySelectorAll('.character');
-    gsap.killTweensOf([word1Ref.current, w1Chars, w2Chars, pillSliderRef.current]);
-    gsap.to(pillSliderRef.current, {
-      xPercent: target === 0 ? 0 : 100,
-      duration: 0.35,
-      ease: 'power3.inOut',
-    });
-
-    if (target === 0) {
-      gsap.to(w2Chars, { yPercent: 115, duration: 0.22, stagger: 0.018, ease: 'power3.in' });
-      gsap.set(word1Ref.current, { scale: 1, y: 0, opacity: 1 });
-      gsap.fromTo(
-        w1Chars,
-        { yPercent: 115 },
-        { yPercent: 0, duration: 0.44, stagger: 0.042, ease: 'power3.out', delay: 0.14 }
-      );
-    } else {
-      gsap.to(w1Chars, { yPercent: -115, duration: 0.22, stagger: 0.018, ease: 'power3.in' });
-      gsap.set(w2Chars, { filter: 'blur(0px)' });
-      gsap.fromTo(
-        w2Chars,
-        { yPercent: 115 },
-        { yPercent: 0, duration: 0.44, stagger: 0.045, ease: 'power3.out', delay: 0.14 }
-      );
+    animateWordSwitch(target, 0.14);
+    if (cycleTimerRef.current !== null) {
+      window.clearInterval(cycleTimerRef.current);
+      cycleTimerRef.current = window.setInterval(() => {
+        if (document.hidden || isScrolledAwayRef.current) return;
+        const next: 0 | 1 = activeTabRef.current === 0 ? 1 : 0;
+        animateWordSwitch(next, 0.26);
+      }, 2600);
     }
   };
 
@@ -313,30 +349,35 @@ export const HeroSection: React.FC = () => {
             ref={scrollTextRef}
             className="relative w-full h-full flex items-center justify-center origin-center will-change-transform"
           >
-            {/* Word 1: ASHISH N. */}
             <div
-              ref={word1Ref}
-              className="hero-word absolute inset-0 flex items-center justify-center overflow-hidden font-display font-extrabold uppercase tracking-[-0.055em] leading-none text-[#18181B] whitespace-nowrap origin-center will-change-transform text-[16.2vw] sm:text-[15.2vw] lg:text-[14.2vw]"
+              ref={exitWrapRef}
+              className="relative w-full h-full flex items-center justify-center will-change-transform"
             >
-              {WORD_ONE.map((ch, i) => (
-                <span key={i} className="inline-block overflow-hidden">
-                  <span className="character inline-block will-change-transform">
-                    {ch === ' ' ? '\u00A0' : ch}
+              {/* Word 1: ASHISH N. */}
+              <div
+                ref={word1Ref}
+                className="hero-word absolute inset-0 flex items-center justify-center overflow-hidden font-display font-extrabold uppercase tracking-[-0.055em] leading-none text-[#18181B] whitespace-nowrap origin-center will-change-transform text-[16.2vw] sm:text-[15.2vw] lg:text-[14.2vw]"
+              >
+                {WORD_ONE.map((ch, i) => (
+                  <span key={i} className="inline-block overflow-hidden">
+                    <span className="character inline-block will-change-transform">
+                      {ch === ' ' ? '\u00A0' : ch}
+                    </span>
                   </span>
-                </span>
-              ))}
-            </div>
+                ))}
+              </div>
 
-            {/* Word 2: PORTFOLIO */}
-            <div
-              ref={word2Ref}
-              className="hero-word absolute inset-0 flex items-center justify-center overflow-hidden font-display font-extrabold uppercase tracking-[-0.055em] leading-none text-[#18181B] whitespace-nowrap origin-center will-change-transform text-[16.2vw] sm:text-[15.2vw] lg:text-[14.2vw]"
-            >
-              {WORD_TWO.map((ch, i) => (
-                <span key={i} className="inline-block overflow-hidden">
-                  <span className="character inline-block will-change-transform">{ch}</span>
-                </span>
-              ))}
+              {/* Word 2: PORTFOLIO */}
+              <div
+                ref={word2Ref}
+                className="hero-word absolute inset-0 flex items-center justify-center overflow-hidden font-display font-extrabold uppercase tracking-[-0.055em] leading-none text-[#18181B] whitespace-nowrap origin-center will-change-transform text-[16.2vw] sm:text-[15.2vw] lg:text-[14.2vw]"
+              >
+                {WORD_TWO.map((ch, i) => (
+                  <span key={i} className="inline-block overflow-hidden">
+                    <span className="character inline-block will-change-transform">{ch}</span>
+                  </span>
+                ))}
+              </div>
             </div>
           </div>
         </div>
