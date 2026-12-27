@@ -31,7 +31,7 @@ export const Scene00Boot: React.FC<{ ready: boolean; progress: number }> = ({
 
   return (
     <div
-      className="fixed inset-0 z-[100] pointer-events-none select-none overflow-hidden"
+      className="boot-screen fixed inset-0 z-[100] pointer-events-none select-none overflow-hidden"
       aria-hidden="true"
     >
       {/* Top half curtain */}
@@ -69,7 +69,7 @@ export const Scene00Boot: React.FC<{ ready: boolean; progress: number }> = ({
 
         {/* Center hero-style title */}
         <div className="flex flex-col items-center text-center">
-          <h1
+          <div
             className="font-display text-5xl sm:text-7xl md:text-8xl font-bold tracking-tight text-white"
             style={{
               textShadow:
@@ -77,10 +77,10 @@ export const Scene00Boot: React.FC<{ ready: boolean; progress: number }> = ({
             }}
           >
             ASHISH N
-          </h1>
+          </div>
 
           <p className="mt-4 font-mono text-xs sm:text-sm md:text-base tracking-wide text-[#00E5FF]">
-            Full-Stack Developer &middot; Cyber Security Analyst &middot; Network Security Engineer
+            VAPT &middot; Network Security &middot; Security Operations
           </p>
 
           <p className="mt-3 font-mono text-[10px] sm:text-xs tracking-[0.26em] uppercase text-[#8A93A6]/80">

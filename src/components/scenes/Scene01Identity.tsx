@@ -96,6 +96,7 @@ export const Scene01Identity: React.FC<{
     if (!ctx) return;
 
     const bitmaps: (ImageBitmap | null)[] = new Array(TOTAL_FRAMES).fill(null);
+    const controller = new AbortController();
     let loaded = 0;
     let readyFired = false;
     const targetFrame = { current: 0 };
@@ -145,17 +146,18 @@ export const Scene01Identity: React.FC<{
 
     const loadOne = async (i: number) => {
       try {
-        const res = await fetch(frameSrc(i + 1));
+        const res = await fetch(frameSrc(i + 1), { signal: controller.signal });
         if (!res.ok) return;
         const bmp = await createImageBitmap(await res.blob());
+        if (controller.signal.aborted) { bmp.close(); return; }
         bitmaps[i] = bmp;
         loaded++;
-        onProgress?.(Math.min(100, Math.round((loaded / 30) * 100)));
+        onProgress?.(Math.min(100, Math.round((loaded / 10) * 100)));
         if (i === 0 && lastDrawn === -1) {
           draw(0);
           lastDrawn = 0;
         }
-        if (!readyFired && loaded >= 30) {
+        if (!readyFired && loaded >= 10) {
           readyFired = true;
           onReady?.();
         }
@@ -164,22 +166,20 @@ export const Scene01Identity: React.FC<{
       }
     };
 
-    (async () => {
-      await loadOne(0);
-      const eighth: number[] = [];
-      for (let i = 8; i < TOTAL_FRAMES; i += 8) eighth.push(i);
-      await Promise.all(eighth.map(loadOne));
-      for (let i = 1; i < TOTAL_FRAMES; i++) {
-        if (i % 8 !== 0) loadOne(i);
+    const fallback = window.setTimeout(() => {
+      if (!readyFired) {
+        readyFired = true;
+        onProgress?.(100);
+        onReady?.();
       }
-      setTimeout(() => {
-        if (!readyFired) {
-          readyFired = true;
-          onProgress?.(100);
-          onReady?.();
-        }
-      }, 2500);
-    })();
+    }, 2500);
+    // Fetch a sparse preview first, then fill gaps without flooding the network.
+    const queue = Array.from({ length: TOTAL_FRAMES }, (_, i) => i)
+      .sort((a, b) => Number(a % 8 !== 0) - Number(b % 8 !== 0));
+    const worker = async () => {
+      while (!controller.signal.aborted && queue.length) await loadOne(queue.shift()!);
+    };
+    for (let i = 0; i < 5; i++) void worker();
 
     const loop = () => {
       currentFrame += (targetFrame.current - currentFrame) * 0.12;
@@ -227,6 +227,9 @@ export const Scene01Identity: React.FC<{
 
     return () => {
       cancelAnimationFrame(raf);
+      controller.abort();
+      window.clearTimeout(fallback);
+      bitmaps.forEach(b => b?.close());
       gCtx.revert();
     };
   }, [onProgress, onReady]);

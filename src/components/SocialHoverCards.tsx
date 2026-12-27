@@ -81,8 +81,8 @@ export const SocialHoverCards: React.FC = () => {
         {hovered === 'li' && (
           <div className="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-72 rounded-2xl bg-surface/95 backdrop-blur-xl border border-white/15 p-4 shadow-2xl z-50 text-left space-y-2">
             <div className="font-sans font-semibold text-sm text-text-main">Ashish N</div>
-            <div className="text-[11px] text-cyan">Full-Stack Developer &amp; Cyber Security Analyst</div>
-            <div className="text-[11px] text-text-muted">{CONTENT.contact.location} · 500+ connections</div>
+            <div className="text-[11px] text-cyan">Cybersecurity Undergraduate · VAPT &amp; Network Security</div>
+            <div className="text-[11px] text-text-muted">{CONTENT.contact.location}</div>
           </div>
         )}
       </div>

@@ -1,29 +1,37 @@
-'use client';
-
-import { useRouter } from 'next/navigation';
+import Link from 'next/link';
 import { notFound } from 'next/navigation';
-import { CONTENT } from '@/data/content';
 import { ArrowLeft, ExternalLink } from 'lucide-react';
+import { projects, meta, Schema, crumbs, origin, person } from '../../seo';
 
-const toSlug = (title: string) =>
-  title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+type Props = { params: { slug: string } };
+export function generateStaticParams() {
+  return projects.map(({ slug }) => ({ slug }));
+}
+function lookup(slug: string) {
+  return projects.find(p => p.slug === slug) ?? notFound();
+}
+export function generateMetadata({ params }: Props) {
+  const p = lookup(params.slug);
+  return meta('/projects/' + p.slug, p.title, p.pitch + ' ' + p.bullets[0] + '.');
+}
 
-export default function ProjectDetailPage({ params }: { params: { slug: string } }) {
-  const router = useRouter();
-  const project = CONTENT.projects.find((p) => toSlug(p.title) === params.slug);
-  if (!project) notFound();
-
+export default function ProjectDetailPage({ params }: Props) {
+  const project = lookup(params.slug);
+  const path = '/projects/' + project.slug;
+  const score = (p: typeof project) => p.tags.filter(t => project.tags.includes(t)).length;
+  const related = projects.filter(p => p !== project).sort((a,b) => score(b) - score(a)).slice(0, 3);
   return (
-    <div className="min-h-screen bg-bg text-text-main py-20 px-5 sm:px-8">
+    <main className="min-h-screen bg-bg text-text-main py-20 px-5 sm:px-8">
+      <Schema graph={[crumbs([['Projects', '/projects'], [project.title, path]]), {
+        '@type': project.github === '#' ? 'CreativeWork' : 'SoftwareSourceCode',
+        name: project.title, url: origin + path, description: project.pitch,
+        creator: { '@id': person }, keywords: project.tags,
+        codeRepository: project.github === '#' ? undefined : project.github,
+      }]} />
       <div className="max-w-3xl mx-auto space-y-8">
-        <button
-          type="button"
-          onClick={() => router.back()}
-          className="inline-flex items-center gap-2 font-mono text-xs text-cyan hover:underline cursor-pointer"
-        >
-          <ArrowLeft className="w-4 h-4" />
-          <span>Back to Projects</span>
-        </button>
+        <Link href="/projects" className="inline-flex items-center gap-2 font-mono text-xs text-cyan hover:underline">
+          <ArrowLeft className="w-4 h-4" /> Back to Projects
+        </Link>
 
         <div className="cyber-card rounded-3xl p-7 sm:p-10 space-y-6">
           <div className="font-mono text-xs text-cyan">SYSTEM {project.number}</div>
@@ -68,7 +76,13 @@ export default function ProjectDetailPage({ params }: { params: { slug: string }
             </div>
           )}
         </div>
+        <nav aria-label="More projects" className="space-y-3">
+          <h2 className="text-xl font-display">More projects by Ashish N</h2>
+          {related.map(p => <Link key={p.slug} href={'/projects/' + p.slug}
+            className="block text-cyan hover:underline">{p.title}</Link>)}
+        </nav>
+        <Link className="inline-block text-text-muted hover:underline" href="/contact">Contact Ashish N</Link>
       </div>
-    </div>
+    </main>
   );
 }

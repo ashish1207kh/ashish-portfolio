@@ -1,5 +1,6 @@
 'use client';
 
+import Image from 'next/image';
 import React, { useState, useRef, useEffect } from 'react';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { GridBeam } from '@/components/GridBeam';
@@ -18,10 +19,13 @@ export const ReelSlider: React.FC = () => {
   const next = () => setActive((i) => (i + 1) % ITEMS.length);
 
   useEffect(() => {
-    thumbRefs.current[active]?.scrollIntoView({
+    const thumb = thumbRefs.current[active];
+    const dock = thumb?.parentElement;
+    if (!thumb || !dock) return;
+    const center = thumb.getBoundingClientRect().left + thumb.clientWidth / 2;
+    dock.scrollTo({
+      left: dock.scrollLeft + center - dock.getBoundingClientRect().left - dock.clientWidth / 2,
       behavior: 'smooth',
-      inline: 'center',
-      block: 'nearest',
     });
   }, [active]);
 
@@ -38,13 +42,13 @@ export const ReelSlider: React.FC = () => {
             className="font-display font-bold tracking-[-0.04em] text-text-main"
             style={{ fontSize: 'clamp(2.2rem, 5vw, 4rem)' }}
           >
-            Fluid Dock Gallery.
+            Events and milestones.
           </h2>
         </div>
 
         {/* Full-bleed Stage */}
         <div className="relative mx-auto max-w-4xl aspect-[4/3] rounded-3xl overflow-hidden bg-surface border border-white/10 shadow-2xl">
-          <img
+          <Image fill sizes="(max-width: 960px) 95vw, 896px"
             src={ITEMS[active].image}
             alt={ITEMS[active].title}
             className="w-full h-full object-cover transition-all duration-500"
@@ -80,7 +84,7 @@ export const ReelSlider: React.FC = () => {
                         : 'w-9 h-9 opacity-55 hover:opacity-90'
                     }`}
                   >
-                    <img
+                    <Image width={56} height={48}
                       src={item.image}
                       alt=""
                       loading="lazy"

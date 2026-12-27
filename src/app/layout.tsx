@@ -23,64 +23,24 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+import { CONTENT } from '@/data/content';
+import { origin, person, Schema, sectionMeta } from './seo';
+
 export const metadata: Metadata = {
-  metadataBase: new URL('https://ashishcybersec.site'),
-  title: {
-    default: 'Ashish N — Full-Stack Developer & Cyber Security Analyst',
-    template: '%s | Ashish N',
-  },
-  description:
-    'Portfolio of Ashish N — Final-year B.E. CSE (Cyber Security) student, Full-Stack Developer, Cyber Security Analyst, and Network Security Engineer based in Chennai.',
-  keywords: [
-    'Ashish N',
-    'Full-Stack Developer',
-    'Cyber Security Analyst',
-    'Network Security Engineer',
-    'SentinelGrid-SOC',
-    'BGP Self-Healing',
-    'Chennai',
-    'Portfolio',
-  ],
-  authors: [{ name: 'Ashish N', url: 'https://ashishcybersec.site' }],
-  creator: 'Ashish N',
-  alternates: { canonical: '/' },
-  openGraph: {
-    title: 'Ashish N — Full-Stack Developer & Cyber Security Analyst',
-    description:
-      'I build secure, fast web applications — and the systems that defend them.',
-    url: 'https://ashishcybersec.site',
-    siteName: 'Ashish N',
-    images: ['/images/og-image.jpg'],
-    type: 'website',
-  },
-  twitter: {
-    card: 'summary_large_image',
-    title: 'Ashish N — Full-Stack Developer & Cyber Security Analyst',
-    description:
-      'I build secure, fast web applications — and the systems that defend them.',
-    images: ['/images/og-image.jpg'],
-  },
-  robots: { index: true, follow: true },
+  metadataBase: new URL(origin),
+  ...sectionMeta('home'),
+  authors: [{ name: CONTENT.name, url: origin }],
+  robots: { index: true, follow: true, googleBot: { 'max-image-preview': 'large' } },
 };
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Person',
-  name: 'Ashish N',
-  url: 'https://ashishcybersec.site',
-  email: 'mailto:ashishmails06@gmail.com',
-  jobTitle: 'Full-Stack Developer & Cyber Security Analyst',
-  address: {
-    '@type': 'PostalAddress',
-    addressLocality: 'Chennai',
-    addressRegion: 'Tamil Nadu',
-    addressCountry: 'IN',
-  },
-  sameAs: [
-    'https://www.linkedin.com/in/ashish0807',
-    'https://github.com/ashish1207kh',
-  ],
-};
+const graph = [
+  { '@type': 'WebSite', '@id': origin + '/#site', url: origin + '/', name: CONTENT.name, publisher: { '@id': person } },
+  { '@type': 'Person', '@id': person, name: CONTENT.name, url: origin + '/',
+    description: CONTENT.about, sameAs: [CONTENT.contact.linkedin, CONTENT.contact.github],
+    homeLocation: { '@type': 'City', name: 'Chennai' },
+    knowsAbout: ['Network security', 'Security operations', 'Vulnerability assessment', 'Web development'],
+    knowsLanguage: ['English', 'Tamil', 'Telugu'] },
+];
 
 export default function RootLayout({
   children,
@@ -93,10 +53,7 @@ export default function RootLayout({
       className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} dark`}
     >
       <body className="font-sans bg-bg text-text-main scanlines selection:bg-cyan/20 selection:text-cyan">
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        <Schema graph={graph} />
         {children}
       </body>
     </html>

@@ -55,30 +55,32 @@ export const Scene05Credentials: React.FC = () => {
       <div className="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="cyber-card rounded-2xl p-6 sm:p-8 space-y-4">
           <h3 className="font-mono text-xs uppercase tracking-widest text-cyan">
-            Certifications (Click to Inspect 3D Certificate)
+            Certifications, courses &amp; workshops
           </h3>
           <ul className="space-y-3">
             {CONTENT.certifications.map((c) => (
               <li
                 key={c.title}
-                onClick={() => setSelectedCert({ title: c.title, image: c.image })}
-                className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08] last:border-0 cursor-pointer hover:text-cyan transition-colors"
+                className="flex items-center justify-between gap-3 pb-3 border-b border-white/[0.08] last:border-0"
               >
                 <span className="text-sm text-text-main">{c.title}</span>
-                <div className="flex items-center gap-2 shrink-0">
-                  {c.status === 'in-progress' && (
-                    <span className="font-mono text-[10px] px-2.5 py-0.5 rounded bg-amber-500/15 border border-amber-400/40 text-amber-300">
-                      IN PROGRESS — JAN 2027
-                    </span>
-                  )}
-                  <span className="font-mono text-[10px] text-cyan opacity-70">Inspect ↗</span>
-                </div>
+                {c.image && (
+                  <button type="button" onClick={() => setSelectedCert({ title: c.title, image: c.image })}
+                    className="shrink-0 font-mono text-[10px] text-cyan" aria-label={`Inspect ${c.title}`}>
+                    Inspect ↗
+                  </button>
+                )}
               </li>
             ))}
           </ul>
         </div>
 
         <div className="space-y-3">
+          <section className="cred-card cyber-card rounded-xl p-4 space-y-3 text-sm text-text-muted">
+            <h3 className="font-display text-lg text-text-main">Education</h3>
+            {CONTENT.education.map(entry => <p key={entry}>{entry}</p>)}
+            <p>Fluent in {CONTENT.languages}</p>
+          </section>
           {CONTENT.leadership.map((l) => (
             <div key={l} className="cred-card cyber-card rounded-xl p-4 text-sm text-text-muted">
               <span className="text-violet mr-2">▸</span>
@@ -123,7 +125,7 @@ export const Scene05Credentials: React.FC = () => {
                   <Award className="w-6 h-6" />
                 </div>
                 <div className="font-mono text-xs uppercase tracking-[0.3em] text-cyan">
-                  IN PROGRESS — SCHEDULED JAN 2027
+                  Credential
                 </div>
                 <h3 className="font-display font-bold text-2xl sm:text-3xl text-text-main">
                   {selectedCert.title}
